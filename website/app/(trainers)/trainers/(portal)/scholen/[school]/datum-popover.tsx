@@ -8,15 +8,25 @@ import { SchrijfFeedback, type WriteBackResultaat } from "./schrijf-feedback";
 
 const AUTOSLUIT_NA_SUCCES_MS = 1400;
 
+// Zinnige grenzen voor een trainingsdatum. Voorkomt dat een tussenstand
+// tijdens het typen van een jaar (bijv. 0002-09-01) als geldige datum kan
+// worden opgeslagen. Strings in ISO-vorm (JJJJ-MM-DD) vergelijken correct
+// lexicografisch, inclusief de grenzen zelf.
+const MIN_DATUM = "2000-01-01";
+const MAX_DATUM = "2100-12-31";
+
 /**
  * Traineromgeving V1, Ronde 2 vervolg (2026-08-19) — vervangt de datumkeuze
  * uit de grote modal. Klik op de datum (of "Datum plannen" als er nog geen
- * datum is) -> compacte popover met een native datumkiezer. Een datum
- * kiezen/wijzigen zet server-side altijd automatisch de status op Gepland
+ * datum is) -> compacte popover met een native datumkiezer. De keuze blijft
+ * lokaal tot een expliciete klik op "Opslaan" (of Enter in het veld): van
+ * maand wisselen of een dag-/maand-/jaarsegment typen verstuurt niets.
+ * "Annuleren", Escape en klik-buiten sluiten zonder te schrijven.
+ * Een datum opslaan zet server-side de status op Gepland
  * (writeback.ts se bepaalAutomatischeStatusBijDatumwijziging — dit is de
  * daadwerkelijke afdwinging; hier alleen de vóóraf zichtbare aankondiging,
  * opdrachtseis). Verwijderen is bewust een kleine, secundaire actie, nooit
- * een even grote knop als "een datum kiezen".
+ * een even grote knop als "Opslaan".
  */
 export function DatumPopover({
   huidigeDatum,
@@ -67,6 +77,11 @@ export function DatumPopover({
     setVorigSignaal({ bezig, resultaat, fout });
     setToontFeedback(bezig || resultaat !== null || fout !== null);
   }
+
+  const buitenBereik = invoer !== "" && (invoer < MIN_DATUM || invoer > MAX_DATUM);
+  const kanOpslaan = !bezig && invoer !== "" && invoer !== (huidigeDatum ?? "") && !buitenBereik;
+  const bereikFoutId = `${invoerId}-bereik`;
+  const hintId = `${invoerId}-hint`;
 
   useEffect(() => {
     if (resultaat?.algeheleStatus !== "volledig_geslaagd") return;
@@ -128,35 +143,77 @@ export function DatumPopover({
             )}
           </div>
         ) : (
-          <div className="flex flex-col gap-2">
-            <label htmlFor={invoerId} className="text-label font-medium uppercase tracking-wide text-grijs-500">
+          <form
+            className="flex flex-col gap-2"
+            // min/max sturen de kiezer. Zonder noValidate toont de browser bij
+            // een datum buiten dat bereik een Engelstalige tooltip en slikt
+            // het submit-event, vóór onze Nederlandse melding.
+            noValidate
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (kanOpslaan) onKiezen(invoer);
+            }}
+          >
+            <label
+              htmlFor={invoerId}
+              className="text-label font-medium uppercase tracking-wide text-grijs-500"
+            >
               {huidigeDatum ? "Datum wijzigen" : "Datum plannen"}
             </label>
             <input
               id={invoerId}
               type="date"
               autoFocus
+              min={MIN_DATUM}
+              max={MAX_DATUM}
               value={invoer}
               disabled={bezig}
-              onChange={(e) => {
-                setInvoer(e.target.value);
-                if (e.target.value) onKiezen(e.target.value);
-              }}
+              aria-invalid={buitenBereik || undefined}
+              aria-describedby={buitenBereik ? `${hintId} ${bereikFoutId}` : hintId}
+              onChange={(e) => setInvoer(e.target.value)}
               className="rounded-lg border border-grijs-300 px-2.5 py-1.5 text-body-sm text-grijs-900 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20"
             />
-            <p className="text-label text-grijs-500">Een datum kiezen zet de status automatisch op Gepland.</p>
+            {buitenBereik && (
+              <p
+                id={bereikFoutId}
+                role="alert"
+                className="rounded-md bg-red-50 px-2 py-1.5 text-label text-red-700"
+              >
+                Kies een datum tussen 2000 en 2100.
+              </p>
+            )}
+            <p id={hintId} className="text-label text-grijs-500">
+              Opslaan zet de status op Gepland.
+            </p>
+            <div className="flex items-center gap-2">
+              <button
+                type="submit"
+                disabled={!kanOpslaan}
+                className="rounded-lg bg-teal-600 px-3 py-1.5 text-label font-semibold text-white transition-colors hover:bg-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-donkerblauw disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Opslaan
+              </button>
+              <button
+                type="button"
+                disabled={bezig}
+                onClick={close}
+                className="rounded-lg px-3 py-1.5 text-label font-medium text-grijs-600 transition-colors hover:bg-grijs-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-donkerblauw disabled:opacity-40"
+              >
+                Annuleren
+              </button>
+            </div>
             {huidigeDatum && (
               <button
                 type="button"
                 disabled={bezig}
                 onClick={onVerwijderen}
-                className="mt-0.5 inline-flex items-center gap-1 self-start text-label font-medium text-grijs-500 hover:text-red-700 disabled:opacity-40"
+                className="mt-0.5 inline-flex items-center gap-1 self-start text-label font-medium text-grijs-500 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-donkerblauw disabled:opacity-40"
               >
                 <Trash2 size={12} />
                 Datum verwijderen
               </button>
             )}
-          </div>
+          </form>
         )}
       </div>
     </>

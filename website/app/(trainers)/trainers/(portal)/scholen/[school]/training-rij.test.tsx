@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeAll, afterEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { TrainingRij } from "./training-rij";
 
@@ -200,17 +200,34 @@ describe("TrainingRij — StatusPopover", () => {
   });
 });
 
+function klikDatumTrigger(user: ReturnType<typeof userEvent.setup>) {
+  // Formattering is locale-afhankelijk (formatKorteDatum) — zoek daarom op
+  // het jaartal i.p.v. de exacte tekst "1 sep 2026".
+  const trigger = screen.getAllByRole("button").find((el) => /2026|sep/i.test(el.textContent ?? ""));
+  if (!trigger) throw new Error("datumtrigger niet gevonden");
+  return user.click(trigger);
+}
+
+function patchBody(fetchMock: ReturnType<typeof mockFetchEenmaal>) {
+  const [, init] = fetchMock.mock.calls[0]!;
+  return JSON.parse((init as RequestInit).body as string) as {
+    datum: { nieuweWaarde: string | null; verwachteHuidigeWaarde: string | null };
+  };
+}
+
 describe("TrainingRij — DatumPopover", () => {
-  it("toont 'Datum plannen' zolang er nog geen datum is, en de aankondiging dat kiezen de status op Gepland zet", async () => {
+  it("toont 'Datum plannen' zolang er nog geen datum is, en de aankondiging dat opslaan de status op Gepland zet", async () => {
     const user = userEvent.setup();
     render(<TrainingRij training={BEWERKBARE_TRAINING} schoolId="500" />);
 
     await user.click(screen.getByRole("button", { name: /Datum plannen/ }));
 
-    expect(screen.getByText(/automatisch op Gepland/)).toBeInTheDocument();
+    expect(screen.getByText(/status op Gepland/)).toBeInTheDocument();
+    expect(screen.getByLabelText("Datum plannen")).toHaveAttribute("min", "2000-01-01");
+    expect(screen.getByLabelText("Datum plannen")).toHaveAttribute("max", "2100-12-31");
   });
 
-  it("stuurt bij het kiezen van een datum een PATCH met de verwachte body", async () => {
+  it("stuurt pas na een klik op Opslaan een PATCH met de verwachte body", async () => {
     const fetchMock = mockFetchEenmaal(
       200,
       geschrevenResultaat({
@@ -224,18 +241,146 @@ describe("TrainingRij — DatumPopover", () => {
     render(<TrainingRij training={BEWERKBARE_TRAINING} schoolId="500" />);
 
     await user.click(screen.getByRole("button", { name: /Datum plannen/ }));
-    const invoer = screen.getByLabelText("Datum plannen");
-    await user.type(invoer, "2026-09-01");
-    // Native <input type="date"> vuurt onChange pas bij een volledige waarde — userEvent.type op een date-input werkt hier onbetrouwbaar per segment, vandaar een directe fireEvent-achtige waarde-set als fallback.
-    if (!fetchMock.mock.calls.length) {
-      await user.click(document.body); // forceert een blur, sommige jsdom-date-input-implementaties committen dan alsnog
-    }
+    // Een directe waarde-set is betrouwbaarder dan userEvent.type op een
+    // date-input in jsdom (die werkt per segment).
+    fireEvent.change(screen.getByLabelText("Datum plannen"), { target: { value: "2026-09-01" } });
+    expect(fetchMock).not.toHaveBeenCalled();
 
-    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
-    const [, init] = fetchMock.mock.calls[0]!;
-    const body = JSON.parse((init as RequestInit).body as string);
+    await user.click(screen.getByRole("button", { name: "Opslaan" }));
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/trainers/trainingen/700",
+      expect.objectContaining({ method: "PATCH", credentials: "same-origin" })
+    );
+    const body = patchBody(fetchMock);
     expect(body.datum.nieuweWaarde).toBe("2026-09-01");
     expect(body.datum.verwachteHuidigeWaarde).toBeNull();
+  });
+
+  it("slaat niets op zolang je alleen een andere datum kiest, en verstuurt daarna de laatst gekozen datum", async () => {
+    const fetchMock = mockFetchEenmaal(
+      200,
+      geschrevenResultaat({
+        kolomResultaten: [
+          { record: "trainerboard", veld: "datum", status: "geschreven", boodschap: "ok" },
+          { record: "centraal", veld: "datum", status: "geschreven", boodschap: "ok" },
+        ],
+      })
+    );
+    const user = userEvent.setup();
+    render(<TrainingRij training={{ ...BEWERKBARE_TRAINING, datum: "2026-09-01" }} schoolId="500" />);
+
+    await klikDatumTrigger(user);
+    const invoer = screen.getByLabelText("Datum wijzigen");
+    fireEvent.change(invoer, { target: { value: "2026-10-01" } });
+    fireEvent.change(invoer, { target: { value: "2026-11-01" } });
+
+    expect(invoer).toHaveValue("2026-11-01");
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole("button", { name: "Opslaan" }));
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    const body = patchBody(fetchMock);
+    expect(body.datum.nieuweWaarde).toBe("2026-11-01");
+    expect(body.datum.verwachteHuidigeWaarde).toBe("2026-09-01");
+  });
+
+  it("Annuleren sluit zonder iets te versturen", async () => {
+    const fetchMock = mockFetchEenmaal(200, geschrevenResultaat({ kolomResultaten: [] }));
+    const user = userEvent.setup();
+    render(<TrainingRij training={BEWERKBARE_TRAINING} schoolId="500" />);
+
+    await user.click(screen.getByRole("button", { name: /Datum plannen/ }));
+    fireEvent.change(screen.getByLabelText("Datum plannen"), { target: { value: "2026-09-01" } });
+    await user.click(screen.getByRole("button", { name: "Annuleren" }));
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    // Heropenen toont weer de oorspronkelijke (lege) waarde, niet de geannuleerde keuze.
+    await user.click(screen.getByRole("button", { name: /Datum plannen/ }));
+    expect(screen.getByLabelText("Datum plannen")).toHaveValue("");
+  });
+
+  it("houdt Opslaan uitgeschakeld bij een lege of ongewijzigde datum", async () => {
+    const user = userEvent.setup();
+    render(<TrainingRij training={{ ...BEWERKBARE_TRAINING, datum: "2026-09-01" }} schoolId="500" />);
+
+    await klikDatumTrigger(user);
+    const opslaan = screen.getByRole("button", { name: "Opslaan" });
+    expect(opslaan).toBeDisabled();
+
+    fireEvent.change(screen.getByLabelText("Datum wijzigen"), { target: { value: "2026-10-05" } });
+    expect(opslaan).toBeEnabled();
+
+    fireEvent.change(screen.getByLabelText("Datum wijzigen"), { target: { value: "" } });
+    expect(opslaan).toBeDisabled();
+  });
+
+  it("houdt Opslaan uitgeschakeld voor een datum buiten 2000-2100, ook bij submit", async () => {
+    const fetchMock = mockFetchEenmaal(200, geschrevenResultaat({ kolomResultaten: [] }));
+    const user = userEvent.setup();
+    render(<TrainingRij training={BEWERKBARE_TRAINING} schoolId="500" />);
+
+    await user.click(screen.getByRole("button", { name: /Datum plannen/ }));
+    const invoer = screen.getByLabelText("Datum plannen");
+    const opslaan = screen.getByRole("button", { name: "Opslaan" });
+
+    for (const waarde of ["0002-09-01", "1999-12-31", "2101-01-01"]) {
+      fireEvent.change(invoer, { target: { value: waarde } });
+      expect(opslaan).toBeDisabled();
+      expect(screen.getByRole("alert")).toHaveTextContent(/tussen 2000 en 2100/);
+      fireEvent.submit(invoer.closest("form")!);
+      expect(fetchMock).not.toHaveBeenCalled();
+    }
+
+    for (const waarde of ["2000-01-01", "2100-12-31"]) {
+      fireEvent.change(invoer, { target: { value: waarde } });
+      expect(opslaan).toBeEnabled();
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    }
+  });
+
+  it("slaat ook op wanneer het formulier wordt verstuurd (Enter)", async () => {
+    const fetchMock = mockFetchEenmaal(
+      200,
+      geschrevenResultaat({ kolomResultaten: [{ record: "centraal", veld: "datum", status: "geschreven", boodschap: "ok" }] })
+    );
+    const user = userEvent.setup();
+    render(<TrainingRij training={BEWERKBARE_TRAINING} schoolId="500" />);
+
+    await user.click(screen.getByRole("button", { name: /Datum plannen/ }));
+    const invoer = screen.getByLabelText("Datum plannen");
+    fireEvent.change(invoer, { target: { value: "2026-09-01" } });
+    // jsdom levert geen betrouwbare Enter-naar-submit op <input type="date">.
+    // Het formulier is precies het pad dat Enter in de browser neemt.
+    fireEvent.submit(invoer.closest("form")!);
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    expect(patchBody(fetchMock).datum.nieuweWaarde).toBe("2026-09-01");
+  });
+
+  it("Datum verwijderen negeert een nog niet opgeslagen keuze en stuurt null", async () => {
+    const fetchMock = mockFetchEenmaal(
+      200,
+      geschrevenResultaat({
+        kolomResultaten: [
+          { record: "trainerboard", veld: "datum", status: "geschreven", boodschap: "ok" },
+          { record: "centraal", veld: "datum", status: "geschreven", boodschap: "ok" },
+        ],
+      })
+    );
+    const user = userEvent.setup();
+    render(<TrainingRij training={{ ...BEWERKBARE_TRAINING, datum: "2026-09-01" }} schoolId="500" />);
+
+    await klikDatumTrigger(user);
+    fireEvent.change(screen.getByLabelText("Datum wijzigen"), { target: { value: "2026-10-01" } });
+    await user.click(screen.getByRole("button", { name: /Datum verwijderen/ }));
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    const body = patchBody(fetchMock);
+    expect(body.datum.nieuweWaarde).toBeNull();
+    expect(body.datum.verwachteHuidigeWaarde).toBe("2026-09-01");
   });
 
   it("toont geen 'Datum verwijderen' zolang er nog geen datum is", async () => {
