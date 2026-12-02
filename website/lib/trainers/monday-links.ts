@@ -8,6 +8,7 @@ import {
   type MondaySchoolItem,
   type MondayUpdate,
 } from "@/lib/sales/monday-client";
+import { cache } from "react";
 import type { AuthTrainer } from "./auth";
 import { groepeerOpWeergaveStatus, type TrainingWeergaveStatus } from "./training-weergave";
 import { sorteerTrainingenAlfabetisch } from "./training-sortering";
@@ -431,6 +432,29 @@ interface TrainerMondayContext {
 }
 
 /**
+ * Snelheid (2026-12-02) — dedupliceert de live Monday-read BINNEN één
+ * paginarender. Eén schooldetailpagina riep verzamelTrainerContext() voorheen
+ * 3x (haalSchoolDetail zelf + haalAanvullendeTrainingenVoorSchool +
+ * haalSchoolBestanden, elk met een eigen volledige scan van board 4/5/1).
+ * React `cache()` leeft precies één request/render: elke nieuwe paginalaad
+ * blijft dus een verse, live Monday-read (architectuurkeuze "geen lokale
+ * cache tussen aanroepen" blijft overeind) en een mutatie via een API-route
+ * valt buiten een render, dus ook buiten deze memo. Sleutel = twee strings
+ * (geen object-identiteit, want elke aanroeper krijgt een eigen trainer-
+ * object). Buiten React-render (tests, route handlers) is `cache` een
+ * doorgeefluik.
+ */
+const verzamelTrainerContextPerRender = cache((uitvoerderItemId: string, trainerboardId: string): Promise<TrainerMondayContext> =>
+  verzamelTrainerContextLive({ mondayUitvoerderItemId: uitvoerderItemId, mondayTrainerboardId: trainerboardId })
+);
+
+async function verzamelTrainerContext(trainer: AuthTrainer): Promise<TrainerMondayContext> {
+  return verzamelTrainerContextPerRender(trainer.mondayUitvoerderItemId, trainer.mondayTrainerboardId);
+}
+
+const haalUpdatesPerRender = cache((itemId: string, limit: number) => haalUpdatesVoorItem(itemId, limit));
+
+/**
  * Verzamelt in maximaal 4 Monday-aanroepen (de eerste 3 parallel, de vierde
  * gericht op het resultaat van de eerste) alles wat de resolutieladder
  * nodig heeft.
@@ -469,7 +493,7 @@ interface TrainerMondayContext {
  * Geen lokale cache tussen aanroepen — bewuste architectuurkeuze
  * (architectuurrapport §5/§12): elke paginalaad is een live Monday-read.
  */
-async function verzamelTrainerContext(trainer: AuthTrainer): Promise<TrainerMondayContext> {
+async function verzamelTrainerContextLive(trainer: Pick<AuthTrainer, "mondayUitvoerderItemId" | "mondayTrainerboardId">): Promise<TrainerMondayContext> {
   const [uitvoerderItem, uitvoeringItems, trainerboardStructuur] = await Promise.all([
     haalItemMetKolomWaarden(trainer.mondayUitvoerderItemId, [UO_SCHOLEN_KOLOM]),
     haalAllePaginas({
@@ -1026,7 +1050,7 @@ export async function haalSchoolDetail(trainer: AuthTrainer, schoolId: string): 
   if (!school) return null;
 
   const trainingen = context.trainingenPerSchool.get(schoolId) ?? [];
-  const logboek = await haalUpdatesVoorItem(schoolId, MAX_SCHOOL_UPDATES);
+  const logboek = await haalUpdatesPerRender(schoolId, MAX_SCHOOL_UPDATES);
   const vandaag = vandaagIsoAmsterdam();
 
   // Ronde 2 afronding (2026-08-19) — alfabetische A-Z-sortering BINNEN elke
@@ -1070,7 +1094,8 @@ export interface TrainingVoorMutatie {
  * structureel mogelijk is (trainerboardItemId === null → niet bewerkbaar).
  */
 export async function haalTrainingVoorMutatie(trainer: AuthTrainer, trainingId: string): Promise<TrainingVoorMutatie | null> {
-  const context = await verzamelTrainerContext(trainer);
+  // Bewust NIET de per-render-memo: een mutatie moet altijd verse data lezen.
+  const context = await verzamelTrainerContextLive(trainer);
   for (const [schoolId, school] of context.scholen) {
     const training = (context.trainingenPerSchool.get(schoolId) ?? []).find((t) => t.id === trainingId);
     if (training) {

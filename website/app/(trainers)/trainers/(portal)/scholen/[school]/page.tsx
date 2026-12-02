@@ -41,40 +41,42 @@ export default async function SchooldetailPagina({ params }: SchooldetailProps) 
   if (!schoolRuw) notFound();
 
   const payload = await getPayload({ config });
-  // Upsell-ronde (2026-09-02, spec §A4) — "behandel een aanvullende
-  // training verder als een normale training: zichtbaar in
-  // planning/trainingen; zichtbaar bij de school." Mengt de aanvullende
-  // trainingen van déze school in dezelfde secties/buckets als de
-  // Monday-trainingen — geen tweede Trainingen-weergave.
-  const school = await verrijkSchoolDetailMetAanvullend(payload, trainer, schoolId, schoolRuw);
+  // Snelheid (2026-12-02) — de vier onderstaande opzoekingen zijn onderling
+  // onafhankelijk en liepen voorheen strikt na elkaar. Nu parallel; de drie
+  // die haalSchoolDetail opnieuw aanroepen delen dankzij de per-render-memo in
+  // monday-links.ts één enkele Monday-read i.p.v. er elk een te doen.
+  //
+  // - verrijkSchoolDetailMetAanvullend (Upsell-ronde 2026-09-02, spec §A4):
+  //   mengt de aanvullende trainingen van déze school in dezelfde secties/
+  //   buckets als de Monday-trainingen — geen tweede Trainingen-weergave.
+  // - haalAanvullendeTrainingenVoorSchool (spec §A1): de eigen, dedicated tab
+  //   toont de VOLLEDIGE lijst, los van de buckets en ongeacht welke trainer
+  //   hem toevoegde (schoolgebonden zichtbaarheid).
+  // - haalTelefonischeConceptenVoorTrainer (Ronde 3.5, spec §13): een eigen
+  //   banner boven de tabs — een telefonisch concept kan bij een training
+  //   staan die Monday-technisch nog niet in "verslag_nog_invullen"/"gedaan"
+  //   valt, dus niet uitsluitend op de sectie-CTA's vertrouwen.
+  // - haalSchoolBestanden (Fase 3, 2026-08-23): schoolbestanden-tab; de
+  //   schooltoegang is hierboven al gegarandeerd (notFound() bij geen toegang).
+  const [school, aanvullendeRuw, telefonischeConcepten, schoolBestandenRuw] = await Promise.all([
+    verrijkSchoolDetailMetAanvullend(payload, trainer, schoolId, schoolRuw),
+    haalAanvullendeTrainingenVoorSchool(payload, trainer, schoolId),
+    haalTelefonischeConceptenVoorTrainer(payload, trainer),
+    haalSchoolBestanden(payload, trainer, schoolId),
+  ]);
   const { trainingen } = school;
+  const aanvullendeTrainingen = aanvullendeRuw ?? [];
+  const telefonischeConceptenVoorSchool = telefonischeConcepten.filter((c) => c.schoolId === school.id);
+  const schoolBestanden = schoolBestandenRuw ?? [];
 
   // Uitsluitend voor de secties die toonLogboekStatus (dus ook de
   // verslag-CTA) tonen — zelfde contextminimalisatie-principe als elders in
-  // dit bestand, geen opzoeking voor trainingen waar de CTA toch niet
-  // verschijnt. verslagRelevanteIds bevat hierdoor ook eventuele
+  // dit bestand. verslagRelevanteIds bevat hierdoor ook eventuele
   // "aanvullend:<id>"-training-ID's — haalVerslagenPerTraining matcht puur op
   // de tekstkolom mondayTrainingId, dus dat is geen aparte tak.
   const verslagRelevanteIds = [...trainingen.verslag_nog_invullen, ...trainingen.gedaan].map((t) => t.id);
   const verslagenPerTraining = await haalVerslagenPerTraining(payload, trainer, verslagRelevanteIds);
 
-  // Spec §A1 — de eigen, dedicated tab toont de VOLLEDIGE lijst (los van de
-  // Trainingen-secties/-buckets hierboven, en ongeacht welke trainer hem
-  // toevoegde — schoolgebonden zichtbaarheid, zie haalAanvullendeTrainingenVoorSchool).
-  const aanvullendeTrainingen = (await haalAanvullendeTrainingenVoorSchool(payload, trainer, school.id)) ?? [];
-  // Ronde 3.5 (telefonie) — spec §13: "Same on Schooldetail." Los van
-  // verslagenPerTraining hierboven: een telefonisch ingesproken concept kan
-  // bij een training staan die Monday-status-technisch nog niet in
-  // "verslag_nog_invullen"/"gedaan" valt (de trainer belde bv. vóór het zelf
-  // op "Gedaan" zetten) — een eigen banner boven de tabs is daarom
-  // betrouwbaarder dan uitsluitend op de bestaande sectie-CTA's vertrouwen.
-  const telefonischeConceptenVoorSchool = (await haalTelefonischeConceptenVoorTrainer(payload, trainer)).filter((c) => c.schoolId === school.id);
-
-  // Fase 3 (2026-08-23) — schoolbestanden-tab. haalSchoolBestanden verifieert
-  // de schooltoegang zelf nogmaals (haalSchoolDetail); hier al gegarandeerd
-  // niet-null, want deze pagina zelf gaf hierboven al notFound() als de
-  // trainer geen toegang tot deze school heeft.
-  const schoolBestanden = (await haalSchoolBestanden(payload, trainer, school.id)) ?? [];
   const trainingenVoorUpload = Object.values(trainingen)
     .flat()
     .map((t) => ({ id: t.id, naam: t.naam }));
