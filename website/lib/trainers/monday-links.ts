@@ -9,6 +9,7 @@ import {
   type MondayUpdate,
 } from "@/lib/sales/monday-client";
 import { cache } from "react";
+import { metMondayCache } from "./monday-cache";
 import type { AuthTrainer } from "./auth";
 import { groepeerOpWeergaveStatus, type TrainingWeergaveStatus } from "./training-weergave";
 import { sorteerTrainingenAlfabetisch } from "./training-sortering";
@@ -452,7 +453,7 @@ async function verzamelTrainerContext(trainer: AuthTrainer): Promise<TrainerMond
   return verzamelTrainerContextPerRender(trainer.mondayUitvoerderItemId, trainer.mondayTrainerboardId);
 }
 
-const haalUpdatesPerRender = cache((itemId: string, limit: number) => haalUpdatesVoorItem(itemId, limit));
+const haalUpdatesPerRender = cache((itemId: string, limit: number) => metMondayCache(["updates", itemId, String(limit)], () => haalUpdatesVoorItem(itemId, limit)));
 
 /**
  * Verzamelt in maximaal 4 Monday-aanroepen (de eerste 3 parallel, de vierde
@@ -492,16 +493,24 @@ const haalUpdatesPerRender = cache((itemId: string, limit: number) => haalUpdate
  *
  * Geen lokale cache tussen aanroepen — bewuste architectuurkeuze
  * (architectuurrapport §5/§12): elke paginalaad is een live Monday-read.
+ * Beperkte uitzondering (2026-12-02): tijdens een paginarender leest dit via
+ * de korte gedeelde cache van monday-cache.ts (standaard 30 s, direct
+ * ongeldig na elke Monday-mutatie, uit te zetten met
+ * TRAINERS_MONDAY_CACHE_SECONDS=0). Route handlers en mutaties blijven live.
  */
 async function verzamelTrainerContextLive(trainer: Pick<AuthTrainer, "mondayUitvoerderItemId" | "mondayTrainerboardId">): Promise<TrainerMondayContext> {
+  // metMondayCache leest alleen tijdens een paginarender uit de korte, gedeelde
+  // cache (zie monday-cache.ts); in route handlers/mutaties altijd live.
   const [uitvoerderItem, uitvoeringItems, trainerboardStructuur] = await Promise.all([
-    haalItemMetKolomWaarden(trainer.mondayUitvoerderItemId, [UO_SCHOLEN_KOLOM]),
-    haalAllePaginas({
-      boardId: UITVOERING_BOARD_ID,
-      columnIds: [UV_SCHOOL_KOLOM, UV_STATUS_KOLOM, UV_DATUM_KOLOM, UV_LOGBOEK_KOLOM, UV_UITVOERDER_KOLOM],
-      limit: MAX_UITVOERING_ITEMS,
-    }),
-    haalTrainerboardStructuur(trainer.mondayTrainerboardId, MAX_TRAINERBOARD_ITEMS),
+    metMondayCache(["uitvoerder", trainer.mondayUitvoerderItemId], () => haalItemMetKolomWaarden(trainer.mondayUitvoerderItemId, [UO_SCHOLEN_KOLOM])),
+    metMondayCache(["uitvoering"], () =>
+      haalAllePaginas({
+        boardId: UITVOERING_BOARD_ID,
+        columnIds: [UV_SCHOOL_KOLOM, UV_STATUS_KOLOM, UV_DATUM_KOLOM, UV_LOGBOEK_KOLOM, UV_UITVOERDER_KOLOM],
+        limit: MAX_UITVOERING_ITEMS,
+      })
+    ),
+    metMondayCache(["trainerboard", trainer.mondayTrainerboardId], () => haalTrainerboardStructuur(trainer.mondayTrainerboardId, MAX_TRAINERBOARD_ITEMS)),
   ]);
 
   // Bron 1 (bestaand, ongewijzigd sinds de root-cause-fix van 2026-09-03):
@@ -532,12 +541,9 @@ async function verzamelTrainerContextLive(trainer: Pick<AuthTrainer, "mondayUitv
   // Data-fetch — een school uit beide bronnen wordt zo precies één keer
   // opgehaald en getoond, nooit dubbel.
   const gekoppeldeSchoolIds = Array.from(new Set([...schoolIdsUitUO, ...schoolIdsUitTrainingen]));
-  const masterDataItems = await haalItemsMetKolomWaarden(gekoppeldeSchoolIds, [
-    MD_TYPE_SCHOOL_KOLOM,
-    MD_LOCATION_KOLOM,
-    MD_IMPLEMENTATIEFASE_KOLOM,
-    MD_HOOFDCONTACTPERSOON_KOLOM,
-  ]);
+  const masterDataItems = await metMondayCache(["master", [...gekoppeldeSchoolIds].sort().join(",")], () =>
+    haalItemsMetKolomWaarden(gekoppeldeSchoolIds, [MD_TYPE_SCHOOL_KOLOM, MD_LOCATION_KOLOM, MD_IMPLEMENTATIEFASE_KOLOM, MD_HOOFDCONTACTPERSOON_KOLOM])
+  );
 
   const scholen = new Map<string, TrainerSchoolBron>();
   for (const item of masterDataItems) {

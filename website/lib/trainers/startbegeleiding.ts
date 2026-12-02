@@ -6,7 +6,10 @@ import { haalScholenPagina, haalUpdatesVoorItem, wijzigKolomWaardeJson, haalItem
 import { SCHOLEN_KOLOM, isGemigreerdeUpdate } from "@/lib/sales/monday-columns";
 import { MASTER_DATA_BOARD_ID, MD_TRAINER_KOLOM, MD_TYPE_SCHOOL_KOLOM, MD_LOCATION_KOLOM, parseLinkedPulseIds, type TrainingSamenvatting } from "./monday-links";
 import type { AuthTrainer } from "./auth";
+import { STARTACTIE_LABEL, type StartactieType } from "./startactie-label";
 import type { StartActy } from "@/types/payload-generated";
+
+export { STARTACTIE_LABEL, type StartactieType } from "./startactie-label";
 
 // Startbegeleiding-ronde (2026-09-02, spec §D/§E/§F) — scholen uit Monday met
 // salesstatus "Wacht op handtekening"/"Klant" (spec §13), een AI-samenvatting
@@ -222,7 +225,6 @@ export async function koppelTrainerAanSchool(mondaySchoolId: string, mondayUitvo
 // (geen Monday-write — spec noemt uitsluitend Actie 2 als Monday-schrijving).
 // ---------------------------------------------------------------------------
 
-export type StartactieType = "intake" | "laatste_gesprek" | "implementatieplan" | "curriculum" | "start_voorbereiden" | "anders";
 export type StartactieStatus = "open" | "afgerond" | "vervallen";
 
 export interface StartactieRecord {
@@ -389,15 +391,6 @@ export async function haalStartactieVoorMutatie(payload: Payload, trainer: AuthT
     startactieId: id,
   };
 }
-
-export const STARTACTIE_LABEL: Record<StartactieType, string> = {
-  intake: "Intake",
-  laatste_gesprek: "Laatste inhoudelijke gesprek",
-  implementatieplan: "Implementatieplan bespreken",
-  curriculum: "Curriculum bespreken",
-  start_voorbereiden: "Start voorbereiden",
-  anders: "Anders",
-};
 
 /**
  * Als TrainingMetSchool/TrainingSamenvatting — trainer-gescoped, voor de

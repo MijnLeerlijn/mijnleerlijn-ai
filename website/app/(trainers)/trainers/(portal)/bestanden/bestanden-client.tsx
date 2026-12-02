@@ -2,7 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { Plus, Download, Trash2, FileText, X, Users } from "lucide-react";
-import { CATEGORIE_LABEL, CATEGORIE_OPTIES, type BestandCategorie, type TrainerBestandRecord, type GedeeldBestandRecord } from "@/lib/trainers/bestanden";
+import { CATEGORIE_LABEL, CATEGORIE_OPTIES, type BestandCategorie } from "@/lib/trainers/bestanden-categorie";
+import type { GedeeldBestandRecord, TrainerBestandRecord } from "@/lib/trainers/bestanden";
 import type { TrainerDeelgroepSamenvatting } from "@/lib/trainers/groepen";
 import { formatKorteDatum } from "@/lib/sales/format-datum";
 

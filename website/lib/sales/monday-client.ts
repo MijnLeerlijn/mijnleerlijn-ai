@@ -1,4 +1,5 @@
 import { requireEnv, optionalEnv } from "@/config/env";
+import { invalideerMondayCache } from "@/lib/trainers/monday-cache";
 
 // Sales-assistent V1 (2026-08-14) — server-naar-server GraphQL-client naar
 // monday.com's publieke API (https://api.monday.com/v2). Dit is een ANDERE,
@@ -96,6 +97,10 @@ export async function mondayQuery<T>(
   if (!json.data) {
     throw new Error("Monday API gaf geen data terug.");
   }
+  // Elke geslaagde mutatie maakt de gedeelde pagina-leescache van de
+  // trainerportal ongeldig (lib/trainers/monday-cache.ts), zodat een
+  // vervolgrender nooit een oudere waarde toont dan wat zojuist is opgeslagen.
+  if (/^\s*mutation\b/.test(query)) invalideerMondayCache();
   return json.data;
 }
 

@@ -2,7 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { Plus, Download, Trash2, FileText, X } from "lucide-react";
-import { CATEGORIE_LABEL, CATEGORIE_OPTIES, type BestandCategorie, type TrainerBestandRecord } from "@/lib/trainers/bestanden";
+import { CATEGORIE_LABEL, CATEGORIE_OPTIES, type BestandCategorie } from "@/lib/trainers/bestanden-categorie";
+import type { TrainerBestandRecord } from "@/lib/trainers/bestanden";
 import { formatKorteDatum } from "@/lib/sales/format-datum";
 
 // Traineromgeving V2, Fase 3 (2026-08-23) — schoolbestanden-tab

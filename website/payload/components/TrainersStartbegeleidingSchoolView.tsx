@@ -4,7 +4,7 @@ import { Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import type { AdminStartbegeleidingSchoolDetail } from "@/lib/admin/trainers/startbegeleiding";
-import { STARTACTIE_LABEL, type StartactieType } from "@/lib/trainers/startbegeleiding";
+import { STARTACTIE_LABEL, type StartactieType } from "@/lib/trainers/startactie-label";
 import { formatKorteDatum } from "@/lib/sales/format-datum";
 import { AdminStatusBadge } from "./AdminStatusBadge";
 
