@@ -1,6 +1,46 @@
 # TODO.md — Status en volgende stappen
 
-> Actueel overzicht. Werk dit bij zodra beslissingen genomen worden of fases starten/afronden — dit is het eerste document om te checken voor "waar staan we nu". Voor de volledige onderbouwing per fase (afhankelijkheden, Definition of Done, leidende documenten): zie [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md).
+> Bijgewerkt op 2 december 2026 naar de toestand van `main` (laatste commit: PR #27, 29 oktober 2026). Dit is het eerste document om te checken voor "waar staan we nu". Voor de huidige architectuur, schakelaars en werkwijze: zie [../CLAUDE.md](../CLAUDE.md). De fasering onderaan is het oorspronkelijke bouwplan (zie [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md)); de code is inmiddels veel verder dan dat plan, dus lees de fasechecklists als historie en niet als actuele status.
+
+## Actuele stand van het platform
+
+Wat er nu in de code staat (op basis van de repository, niet van de oorspronkelijke fasering):
+
+- **Publieke helpdesk en beheer**: Next.js 16 met Payload 3.86 in één app, publieke kennisbank met varianten, AI-assistent met bronvermelding, contactformulier, beheer onder `/admin` en `/beheer`.
+- **Traineromgeving** (host `trainers.` + root-domein, via `proxy.ts`): dashboard, trainingen, logboek, scholen (met verslag-editor, aanvullende trainingen en bestanden), kennis (RAG over trainerkennis), bestanden, handleiding en profiel. Verslagen via typen of telefoon (Telnyx), met AI-structurering en bevestiging door de trainer.
+- **Monday-koppeling**: trainers- en salesdata live of gesynct uit Monday; schrijven naar Monday alleen achter de `…_ENABLED`-schakelaars (zie CLAUDE.md).
+- **Sales-omgeving**: dashboard (plus een beta-dashboard sinds PR #26/#27), pipeline, doelstellingen, partners, dagelijkse sync uit Monday (cron).
+- **Mijn Werk**: persoonlijke Google Agenda/Gmail per gebruiker.
+- **Beheer**: rechten per rol plus menupermissies per hoofdmenu en submenu-item.
+- **AI**: de geïmplementeerde client is OpenAI via de Vercel AI SDK (`services/ai-client.ts`). De oude beslissingstabel hieronder noemt de leverancierskeuze nog als open.
+- **Embeddings**: JSON in Postgres, vergeleken in JS (`lib/embeddings/similarity-search.ts`). De regel "Postgres + pgvector" onder Vastgelegde keuzes is het oorspronkelijke plan, niet de huidige opslag.
+
+## Openstaand werk (GitHub en code, 2 december 2026)
+
+- [ ] **Issue #7** "Sales Dashboard — voortgang & checklist": nakijken of de checklist nog klopt, daarna sluiten of bijwerken.
+- [ ] **PR #5** "Herstel tests van de Curriculum-beheerkoppeling": draft, open sinds september, wijzigt alleen een testbestand; beoordelen en afhandelen.
+- [ ] **PR #28** "Trainingsitem de Basis en de Kraal uit dashboardtellingen": staat op "nog niet mergen".
+- [ ] **OpenAI-tegoed en verslagstructurering**: PR #23 voegde alleen diagnostiek toe (`diagnoseId` in de serverlog en de foutrespons) en herstelt een tegoed- of providerfout niet. Of structureren werkt, hoort bij een echte proef.
+- [ ] **Tijdelijke diagnosecode verwijderen** (`lib/trainers-diagnose/`, `/api/trainers-diagnose/*`, `logFlagDiagnose`): staat nog in de code en is hiervoor gepland.
+- [ ] **Preview-omgevingen**: controleer welke database en sleutels Preview-builds gebruiken. Elke Vercel-build draait `payload migrate`; zie de migratie-waarschuwing in CLAUDE.md.
+- [ ] **Resend**: `RESEND_API_KEY` is in productie verplicht (zie `.env.example`); controleer of e-mail via Resend of via de Gmail-koppeling loopt.
+- [ ] **CI bouwt niet**: een falende `next build` of migratie wordt pas in de Vercel-build zichtbaar.
+- [ ] **Documentatie in `docs/`**: de ontwerpdocumenten (o.a. `ARCHITECTURE.md`, `DATA-MODEL.md`, `IMPLEMENTATION-PLAN.md`) zijn geschreven vóór het grootste deel van de bouw en zijn niet allemaal naar de huidige code bijgewerkt. Werk ze bij zodra je het betreffende onderdeel wijzigt.
+- [ ] **pgvector**: een echte vectorstore is nog niet gebouwd.
+- [ ] **Juridische teksten**: bewaartermijnen, privacyverklaring en voorwaarden volgen via sCoolsuite B.V. Niet verzinnen.
+- [ ] **Merkbestanden**: MijnMonti, MijnD en de vrijeschool-variant hebben nog geen definitieve branding. Markeer placeholders; verzin ze niet.
+
+## Recent opgelost
+
+- [x] Tijdsafhankelijke test rond "2de Montessorischool Winterkoninkje" (`lib/sales/aandacht-nodig.test.ts`) gebruikt nu een relatieve datum.
+- [x] `/updates` crashte met `TypeError: Cannot read properties of null (reading 'slug')` wanneer een update naar een ontbrekend artikel verwees; `mapUpdates` in `services/payload.ts` slaat zulke updates over. Een artikel zonder categorie krijgt een lege `categorySlug`.
+- [x] `sslmode`-waarschuwing van `pg-connection-string`: `prefer`, `require` en `verify-ca` in de query van `DATABASE_URI` worden bij het lezen `verify-full` (`config/database.ts`). De parser gaf die modi al hetzelfde `ssl`-object. `uselibpqcompat=true` blijft ongewijzigd. De opgeslagen waarde is niet aangepast.
+
+---
+
+# Oorspronkelijk bouwplan (historie)
+
+De fasering hieronder komt uit de ontwerpfase. Vinkjes zijn niet opnieuw tegen de code gecontroleerd. Fase 1 t/m 3 en 5 t/m 6 staan hieronder nog als open, maar de code bevat inmiddels veel van dat werk (bijvoorbeeld variantherkenning in `proxy.ts`, de componentbibliotheek in `website/components/` en de AI-assistent in `lib/assistant/`). De beslissingstabel en "Vastgelegde keuzes" zijn eveneens die ontwerpsituatie: waar ze botsen met de actuele stand hierboven, geldt de actuele stand.
 
 ## Fase 0: Ontwerp — ✅ afgerond
 
@@ -85,17 +125,20 @@ Fase 4 was na de eerste doorloop functioneel uitgewerkt maar nog niet tegen een 
 Aparte opdracht, los van de fasering hierboven: "we gaan nu uitsluitend werken aan de kwaliteit van de AI Helpdesk-chatbot" — geen nieuwe websitefuncties, varianten of pgvector. Doel: objectief kunnen testen of de assistent (Sprint 5, `/assistant`) echte MijnLeerlijn-helpdeskvragen correct, volledig en uitsluitend op basis van bronnen beantwoordt.
 
 **Huidige werkelijke status van de chatbot:**
+
 - De RAG-assistent zelf bestond al (Sprint 5) en werkt: query-rewriter → gefaseerde retrieval op Knowledge Source-prioriteit → antwoord met verplichte bronvermelding, harde "nooit antwoorden zonder bron"-regel.
 - Nieuw: elke bron heeft nu ook een **bronrol** (`purpose`: background-model/manual/release-note/faq/support — afgeleid van `type` of expliciet gezet, zie `lib/embeddings/similarity-search.ts`), zichtbaar in de prompt-context. De systeeminstructie (`lib/assistant/answer.ts`) is herschreven: eerst onderwerp herkennen, dan (indien van toepassing) meerdere routes met hun "waarom" benoemen, dán pas de concrete stappen; expliciete conflictregels tussen bronrollen; nooit schoolbeleid/teamafspraken verzinnen.
 - Het interne achtergronddocument "Kennisbasis MijnLeerlijn — achtergrondverhaal voor de Helpdesk AI" is toegevoegd als Knowledge Source (`purpose: background-model`, `priority: core`) — bedoeld voor de onderliggende reden/samenhang, nooit voor klik-voor-klik-stappen als daar een handleiding voor is.
 - **De kwaliteit zelf is nog NIET objectief gemeten** — dat is precies waar de evaluatieomgeving hieronder voor gebouwd is, en de reden dat er nog geen enkele automatische verbetering is doorgevoerd.
 
 **Wat de evaluatieomgeving kan** (`/admin/globals/assistant-eval`, admin-only):
+
 - Eén testvraag (uit de vaste set van 40, of los getypt) door de volledige pijplijn draaien en per run zien: originele vraag, herschreven zoekvraag, uitgevoerde retrievalfase, alle gevonden bronnen/chunks met similarity-score, prioriteit én bronrol, de letterlijke prompt-context naar het taalmodel, het antwoord, bronvermeldingen, en de confidence/no-answer-beslissing.
 - Elke run wordt vastgelegd (`assistant-eval-runs`) met een **handmatig** in te vullen beoordeling (correct/gedeeltelijk correct/incorrect) en een vrij opmerkingenveld — bewust **geen automatische beoordeling**, zoals expliciet gevraagd.
 - 40 representatieve testvragen staan klaar (`assistant-eval-questions`, `payload/seed/eval-questions.ts`), 8 per categorie: feitelijk, stap-voor-stap, meerdere routes, onduidelijk, onvoldoende bron.
 
 **Wat nog niet gevalideerd is:**
+
 - Geen van de 40 testvragen is al daadwerkelijk door de pijplijn gehaald: dit is gebouwd in een sandbox zonder werkende `OPENAI_API_KEY`, dus geen enkele echte AI-aanroep kon hier getest worden (wél uitgebreid unit-getest met gemockte, voorspelbare AI-uitkomsten). Eerstvolgende stap: met een echte sleutel alle 40 vragen draaien via de testpagina en handmatig beoordelen.
 - Het achtergronddocument is aangemaakt (Knowledge Source id 9 lokaal) maar nog **niet geïndexeerd/geëmbed** — zelfde reden. Opnieuw `npm run import:kennisbasis` draaien (idempotent) of de bron selecteren en op "Indexeer geselecteerde bronnen" klikken zodra er een geldige sleutel is.
 - De nieuwe bronrol-tie-break en de herziene systeeminstructie zijn alleen tegen gemockte/geconstrueerde scores getest, nog niet tegen echte similarity-scores en modeloutput.
@@ -113,16 +156,16 @@ Aparte opdracht, los van de fasering hierboven: "we gaan nu uitsluitend werken a
 
 ## Openstaande beslissingen (vóór of tijdens de bouw)
 
-| # | Beslissing | Status |
-|---|---|---|
-| 1 | Uitkomst Payload-geschiktheidstoets | ✅ **GO, met voorwaarden** — zie Fase 4-opleveringsrapport |
-| 2 | Primaire AI-leverancier (Anthropic vs. OpenAI) | Open — fase 6, testen met echte NL-content |
-| 3 | Auth-oplossing beheeromgeving (Auth.js vs. Clerk) | ✅ **Geen van beide** — Payload's ingebouwde authenticatie (`users`-collectie), zie `services/auth.ts` |
-| 4 | Opslagleverancier bijlagen (Vercel Blob vs. S3/R2) | ✅ **Vercel Blob** (private storage + signed URL's, GA sinds juni 2026), zie `services/storage.ts` |
-| 5 | E-maildienst (Resend vs. Postmark e.d.) | ✅ **Resend**, zie `services/email.ts` (met console-adapter voor development) |
-| 6 | Juridische bewaartermijnen + privacyverklaring-tekst | Open — wacht op juridische input namens sCoolsuite B.V. |
-| 7 | Definitieve merkbestanden MijnMonti | Open — placeholder-branding tot aanlevering |
-| 8 | Definitieve merkbestanden MijnD en vrijeschool-variant (incl. merknaam vrijeschool) | Open — nog niet vastgesteld |
+| #   | Beslissing                                                                          | Status                                                                                                 |
+| --- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| 1   | Uitkomst Payload-geschiktheidstoets                                                 | ✅ **GO, met voorwaarden** — zie Fase 4-opleveringsrapport                                             |
+| 2   | Primaire AI-leverancier (Anthropic vs. OpenAI)                                      | Open — fase 6, testen met echte NL-content                                                             |
+| 3   | Auth-oplossing beheeromgeving (Auth.js vs. Clerk)                                   | ✅ **Geen van beide** — Payload's ingebouwde authenticatie (`users`-collectie), zie `services/auth.ts` |
+| 4   | Opslagleverancier bijlagen (Vercel Blob vs. S3/R2)                                  | ✅ **Vercel Blob** (private storage + signed URL's, GA sinds juni 2026), zie `services/storage.ts`     |
+| 5   | E-maildienst (Resend vs. Postmark e.d.)                                             | ✅ **Resend**, zie `services/email.ts` (met console-adapter voor development)                          |
+| 6   | Juridische bewaartermijnen + privacyverklaring-tekst                                | Open — wacht op juridische input namens sCoolsuite B.V.                                                |
+| 7   | Definitieve merkbestanden MijnMonti                                                 | Open — placeholder-branding tot aanlevering                                                            |
+| 8   | Definitieve merkbestanden MijnD en vrijeschool-variant (incl. merknaam vrijeschool) | Open — nog niet vastgesteld                                                                            |
 
 ## Vastgelegde keuzes (niet meer open, tenzij expliciet heroverwogen)
 

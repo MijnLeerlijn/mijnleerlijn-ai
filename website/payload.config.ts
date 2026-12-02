@@ -6,6 +6,7 @@ import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { cloudStoragePlugin } from "@payloadcms/plugin-cloud-storage";
 import sharp from "sharp";
 
+import { normaliseerSslmode } from "@/config/database";
 import { isProduction, optionalEnv, requireEnv, getTrainersOrigin } from "@/config/env";
 import { privateBlobAdapter } from "@/lib/media/private-blob-adapter";
 import { Users } from "./payload/collections/Users";
@@ -111,7 +112,7 @@ export default buildConfig({
   collections: [Users, TrainerAccounts, TrainerLogEvents, TrainerAiLogEvents, TrainingVerslagen, AanvullendeTrainingen, StartActies, TrainerTelefonieOproepen, TrainerLogboekItems, TrainerKennisversies, TrainerKennisvragen, TrainerDeelgroepen, TrainerBestanden, Variants, Categories, Articles, VariantOverrides, Sources, Media, Updates, ContactSubmissions, AnswerFeedback, SupportThreads, KnowledgeDrafts, KnowledgeSources, Handleidingen, MailDrafts, MailTemplates, DerivedContent, KennisbasisOnderwerpen, HelpdeskVragen, AssistantConversations, GedeeldeChats, AssistantEvalQuestions, AssistantEvalRuns, SalesSchools, SalesLogEvents, SalesActions, SalesProposals, SalesGoals, SalesPartners, LesplanAnalytics, PersonalTasks, GoogleConnections, VoorbereidingSignalen, MailSignalen],
   globals: [GmailConnection, KnowledgeSearch, AssistantEval, KennisbasisMijnleerlijn, HelpdeskInstellingen, SalesInstellingen],
   editor: lexicalEditor(),
-  db: postgresAdapter({ pool: { connectionString: requireEnv("DATABASE_URI") }, migrationDir: path.resolve(dirname, "payload", "migrations"), push: false }),
+  db: postgresAdapter({ pool: { connectionString: normaliseerSslmode(requireEnv("DATABASE_URI")) }, migrationDir: path.resolve(dirname, "payload", "migrations"), push: false }),
   typescript: { outputFile: path.resolve(dirname, "types", "payload-generated.d.ts") },
   sharp,
   plugins: [cloudStoragePlugin({ collections: { media: { adapter: privateBlobAdapter } } })],

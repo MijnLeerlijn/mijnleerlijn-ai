@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mapArticle, mapBlock, mapCategory, mapSource, mapVariant } from "./payload";
+import { mapArticle, mapBlock, mapCategory, mapSource, mapUpdates, mapVariant } from "./payload";
 import { zoekMedia } from "@/lib/data/media";
 import { plainTextToLexical } from "@/payload/lexical";
 import type {
@@ -7,6 +7,7 @@ import type {
   PayloadCategoryDoc,
   PayloadContentBlockDoc,
   PayloadSourceDoc,
+  PayloadUpdateDoc,
   PayloadVariantDoc,
 } from "@/payload/types";
 
@@ -193,5 +194,72 @@ describe("mapCategory / mapSource", () => {
       reliability: "hoog",
     };
     expect(mapSource(doc)).toMatchObject({ titel: "Handleiding X", betrouwbaarheid: "hoog" });
+  });
+});
+
+describe("mapUpdates", () => {
+  const artikel = (overrides: Partial<PayloadArticleDoc> = {}): PayloadArticleDoc =>
+    ({
+      id: 1,
+      title: "Voorbeeldartikel",
+      slug: "voorbeeldartikel",
+      summary: "",
+      category: {
+        id: 10,
+        slug: "starten",
+        title: "Starten",
+        icon: "Rocket",
+        color: "blauw",
+        description: "",
+      },
+      tags: [],
+      knowledgeType: "product",
+      articleStatus: "gepubliceerd",
+      aiApprovalStatus: "n.v.t.",
+      embeddingStatus: "indexed",
+      ...overrides,
+    }) as PayloadArticleDoc;
+
+  it("zet een update met gepopuleerd artikel om", () => {
+    const docs: PayloadUpdateDoc[] = [
+      { id: 1, article: artikel(), badge: "Nieuw", date: "2026-10-01T00:00:00.000Z" },
+    ];
+    expect(mapUpdates(docs)).toEqual([
+      {
+        titel: "Voorbeeldartikel",
+        artikelSlug: "voorbeeldartikel",
+        categorySlug: "starten",
+        badge: "Nieuw",
+        datum: "2026-10-01T00:00:00.000Z",
+      },
+    ]);
+  });
+
+  it("slaat een update over waarvan het artikel ontbreekt (null) of alleen als id is teruggekomen — geen TypeError over 'slug'", () => {
+    const docs = [
+      { id: 1, article: null, badge: "Nieuw", date: "2026-10-01T00:00:00.000Z" },
+      { id: 2, article: undefined, badge: "Nieuw", date: "2026-10-01T00:00:00.000Z" },
+      { id: 3, article: 42, badge: "Bijgewerkt", date: "2026-10-02T00:00:00.000Z" },
+      { id: 4, article: artikel({ slug: "blijft" }), badge: "Bijgewerkt", date: "2026-10-03T00:00:00.000Z" },
+    ] as unknown as PayloadUpdateDoc[];
+    expect(mapUpdates(docs).map((u) => u.artikelSlug)).toEqual(["blijft"]);
+  });
+
+  it("geeft een lege categorySlug bij een artikel zonder categorie, en het id als string bij een niet-gepopuleerde categorie", () => {
+    const docs = [
+      {
+        id: 1,
+        article: artikel({ slug: "a", category: null as unknown as PayloadArticleDoc["category"] }),
+        badge: "Nieuw",
+        date: "d",
+      },
+      {
+        id: 2,
+        article: artikel({ slug: "b", category: 7 as unknown as PayloadArticleDoc["category"] }),
+        badge: "Nieuw",
+        date: "d",
+      },
+    ] as unknown as PayloadUpdateDoc[];
+    expect(mapUpdates(docs).map((u) => u.categorySlug)).toEqual(["", "7"]);
   });
 });
