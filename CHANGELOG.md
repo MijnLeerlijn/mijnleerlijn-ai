@@ -4,6 +4,10 @@ Beschrijft gebruikers-/beheerder-zichtbare wijzigingen en de belangrijkste onder
 
 ## 2026-12-02
 
+### Trainersportaal: sneller laden
+
+- **Trainersportaal**: binnen één paginarender deelt de portal de Monday-scan en de logboekupdates, en wordt de sessie één keer opgezocht (zonder cookie start Payload niet). De schooldetail- en verslagpagina doen onafhankelijke opzoekingen parallel, en tijdens het laden verschijnt een skeleton. De laadtijd is niet gemeten; de verwachte winst volgt uit de code. De Neon-regio en het gratis plan (scale-to-zero), en een korte cache tussen requests, zijn bewust niet aangepakt.
+
 ### Opruiming: test, `/updates`-fout, databasewaarschuwing en documentatie
 
 - **Test**: de test rond "2de Montessorischool Winterkoninkje" in `lib/sales/aandacht-nodig.test.ts` gebruikte een vaste datum (3 november 2026) en faalde zodra die voorbij was. Hij gebruikt nu een relatieve datum, waardoor `main` niet meer door de klok rood wordt. De app zelf is niet gewijzigd.

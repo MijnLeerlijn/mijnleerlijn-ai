@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { getPayload } from "payload";
 import config from "@/payload.config";
@@ -13,9 +14,18 @@ import { verifyTrainerSessionCookie, TRAINER_SESSION_COOKIE_NAME, type AuthTrain
 // Server Component geen NextRequest ontvangt. Eén plek i.p.v. dit in elke
 // pagina/layout te herhalen (layout.tsx, page.tsx, scholen/page.tsx,
 // scholen/[school]/page.tsx, profiel/page.tsx gebruiken dit allemaal).
-export async function haalIngelogdeTrainer(): Promise<AuthTrainer | null> {
-  const payload = await getPayload({ config });
+// Per render gememoïseerd (React cache): layout + page + subcomponenten
+// deden voorheen elk een eigen JWT-verificatie + findByID op trainer-accounts.
+export const haalIngelogdeTrainer = cache(async function haalIngelogdeTrainer(): Promise<AuthTrainer | null> {
+  // Cookie eerst: zonder sessiecookie (uitgelogd, verlopen) is er niets te
+  // verifiëren, dus ook geen Payload-initialisatie/DB-verbinding nodig vóór de
+  // redirect naar /login. verifyTrainerSessionCookie geeft voor een ontbrekende
+  // cookie dezelfde uitkomst (trainer: null).
   const cookieStore = await cookies();
-  const controle = await verifyTrainerSessionCookie(payload, cookieStore.get(TRAINER_SESSION_COOKIE_NAME)?.value);
+  const cookieWaarde = cookieStore.get(TRAINER_SESSION_COOKIE_NAME)?.value;
+  if (!cookieWaarde) return null;
+
+  const payload = await getPayload({ config });
+  const controle = await verifyTrainerSessionCookie(payload, cookieWaarde);
   return controle.trainer;
-}
+});

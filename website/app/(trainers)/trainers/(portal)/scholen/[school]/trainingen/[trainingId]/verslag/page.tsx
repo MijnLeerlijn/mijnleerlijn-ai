@@ -45,11 +45,15 @@ export default async function VerslagPagina({ params }: VerslagPaginaProps) {
   // verslagflow" betekent ook dat deze pagina niet los een eigen,
   // Monday-only resolutie mag blijven doen.
   const payload = await getPayload({ config });
-  const gevonden = await resolveerTrainingVoorMutatie(payload, trainer, trainingId);
+  // Snelheid (2026-12-02) — de lokale verslagopzoeking (Postgres) hangt niet af
+  // van de Monday-resolutie, dus parallel i.p.v. erachter. Bij notFound() is
+  // het verslagresultaat simpelweg ongebruikt.
+  const [gevonden, verslag] = await Promise.all([
+    resolveerTrainingVoorMutatie(payload, trainer, trainingId),
+    haalVerslagVoorTraining(payload, trainer, trainingId),
+  ]);
   if (!gevonden) notFound();
   const { training, schoolId, schoolNaam } = gevonden;
-
-  const verslag = await haalVerslagVoorTraining(payload, trainer, trainingId);
 
   const terugHref = `/scholen/${schoolIdUitUrl || schoolId}`;
 
