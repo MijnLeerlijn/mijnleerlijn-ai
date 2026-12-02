@@ -360,13 +360,32 @@ export async function getUpdates(): Promise<UpdateItem[]> {
     sort: "-date",
     overrideAccess: false,
   });
-  return (result.docs as unknown as PayloadUpdateDoc[])
-    .filter((d): d is PayloadUpdateDoc & { article: PayloadArticleDoc } => typeof d.article !== "number")
+  return mapUpdates(result.docs as unknown as PayloadUpdateDoc[]);
+}
+
+/**
+ * Zet update-documenten om naar UpdateItem-objecten. Een update waarvan het
+ * artikel ontbreekt (`null`/`undefined`, bv. na het verwijderen van het
+ * artikel) of alleen als id is teruggekomen (niet leesbaar of niet
+ * gepopuleerd) wordt overgeslagen, in plaats van de hele pagina te laten
+ * crashen op `slug`. Een artikel zonder categorie krijgt een lege
+ * `categorySlug`; de updates-pagina gebruikt dat veld niet.
+ */
+export function mapUpdates(docs: PayloadUpdateDoc[]): UpdateItem[] {
+  return docs
+    .filter(
+      (d): d is PayloadUpdateDoc & { article: PayloadArticleDoc } =>
+        d.article != null && typeof d.article === "object"
+    )
     .map((d) => ({
       titel: d.article.title,
       artikelSlug: d.article.slug,
       categorySlug:
-        typeof d.article.category === "number" ? String(d.article.category) : d.article.category.slug,
+        d.article.category == null
+          ? ""
+          : typeof d.article.category === "number"
+            ? String(d.article.category)
+            : d.article.category.slug,
       badge: d.badge,
       datum: d.date,
     }));

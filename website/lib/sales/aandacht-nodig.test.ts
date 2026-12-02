@@ -152,7 +152,11 @@ describe("vindScholenZonderVervolgactieGesplitst — productiecorrectie 2026-08-
   // hier het "wordt NIET getoond als 'geen vervolgactie'"-deel. Zie
   // sync.test.ts voor het sync-deel en relationship-analysis.test.ts voor
   // het AI-deel van hetzelfde scenario (zelfde schoolnaam/datum).
-  it("'2de Montessorischool Winterkoninkje' (Lead, Afspraak plannen, 3 nov 2026) staat in geplandInMonday, nooit in zonderVervolgactie", async () => {
+  // De oorspronkelijke datum (3 nov 2026) is inmiddels verstreken; het scenario
+  // draait om "een toekomstige Monday-datum", dus gebruiken we een relatieve datum
+  // zodat de test niet meer van de klok afhangt.
+  it("'2de Montessorischool Winterkoninkje' (Lead, Afspraak plannen, toekomstige Monday-datum) staat in geplandInMonday, nooit in zonderVervolgactie", async () => {
+    const toekomstigeDatum = voegDagenToe(vandaagIso(), 5);
     mockFind.mockImplementation(({ collection }: { collection: string }) => {
       if (collection === "sales-schools") {
         return Promise.resolve({
@@ -162,7 +166,7 @@ describe("vindScholenZonderVervolgactieGesplitst — productiecorrectie 2026-08-
               schoolName: "2de Montessorischool Winterkoninkje",
               relatiestatus: "Lead",
               salesfase: "Afspraak plannen",
-              mondayVolgendeActieDatum: "2026-11-03",
+              mondayVolgendeActieDatum: toekomstigeDatum,
             },
           ],
         });
