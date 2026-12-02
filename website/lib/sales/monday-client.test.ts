@@ -94,3 +94,19 @@ describe("haalItemsMetKolomWaarden — limit-regressie (root-cause-fix 2026-09-0
     expect(resultaatVijfentwintig.map((item) => item.id).sort()).toEqual([...idsVijfentwintig].sort());
   });
 });
+
+describe("mondayQuery — cache-invalidatie na mutaties", () => {
+  it("roept invalideerMondayCache aan na een geslaagde mutation, niet na een query", async () => {
+    const monday = await import("./monday-client");
+    const cacheModule = await import("@/lib/trainers/monday-cache");
+    const spy = vi.spyOn(cacheModule, "invalideerMondayCache").mockImplementation(() => {});
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => ({ data: { x: 1 } }) })));
+
+    await monday.mondayQuery("query { me { id } }");
+    expect(spy).not.toHaveBeenCalled();
+
+    await monday.mondayQuery("\n  mutation { change_simple_column_value(item_id: 1) { id } }");
+    expect(spy).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
+  });
+});

@@ -3,6 +3,9 @@ import { haalSchoolDetail, haalTrainingVoorMutatie, bepaalScholenVoorTrainer } f
 import { haalActieveGroepenVoorTrainer, type TrainerDeelgroepSamenvatting } from "./groepen";
 import { uploadTrainerBestand, genereerDownloadUrl, DownloadUrlFout } from "@/services/storage";
 import type { AuthTrainer } from "./auth";
+import { CATEGORIE_OPTIES, type BestandCategorie } from "./bestanden-categorie";
+
+export { CATEGORIE_OPTIES, CATEGORIE_LABEL, type BestandCategorie } from "./bestanden-categorie";
 
 // Traineromgeving V2, Fase 3 (2026-08-23) — Bestanden + Deelgroepen. Eén
 // module voor beide scopes (school/algemeen) — zelfde reden als het
@@ -54,19 +57,6 @@ export function valideerBestandstype(filename: string, mimeType: string): boolea
   const regel = BESTANDSTYPEN.find((r) => r.extensies.includes(extensie));
   return Boolean(regel && regel.mimeTypes.includes(mimeType));
 }
-
-export const CATEGORIE_OPTIES = ["curriculum", "presentatie", "trainingsmateriaal", "werkdocument", "export", "schooldocument", "overig"] as const;
-export type BestandCategorie = (typeof CATEGORIE_OPTIES)[number];
-
-export const CATEGORIE_LABEL: Record<BestandCategorie, string> = {
-  curriculum: "Curriculum",
-  presentatie: "Presentatie",
-  trainingsmateriaal: "Trainingsmateriaal",
-  werkdocument: "Werkdocument",
-  export: "Export",
-  schooldocument: "Schooldocument",
-  overig: "Overig",
-};
 
 export type BestandZichtbaarheid = "prive" | "gedeeld";
 

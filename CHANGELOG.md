@@ -4,6 +4,10 @@ Beschrijft gebruikers-/beheerder-zichtbare wijzigingen en de belangrijkste onder
 
 ## 2026-12-02
 
+### Trainersportaal: korte Monday-leescache
+
+- **Trainersportaal**: de Monday-reads die een portal-*pagina* renderen (scan van bord 4, trainerbord, Master Data, logboekupdates) komen nu tot maximaal 30 seconden uit een gedeelde cache (`lib/trainers/monday-cache.ts`, Next `unstable_cache`). Gemeten: één scan van bord 4 kostte ~4,7 s Monday-tijd per paginanavigatie. Route handlers, mutaties en autorisatiechecks lezen altijd live; elke geslaagde Monday-mutatie maakt de cache direct ongeldig. Uitzetten kan met `TRAINERS_MONDAY_CACHE_SECONDS=0` (maximaal 300). Gevolg: een wijziging die rechtstreeks in Monday wordt gemaakt is hooguit ~30 s later zichtbaar in de portal.
+
 ### Trainersportaal: sneller laden
 
 - **Trainersportaal**: binnen één paginarender deelt de portal de Monday-scan en de logboekupdates, en wordt de sessie één keer opgezocht (zonder cookie start Payload niet). De schooldetail- en verslagpagina doen onafhankelijke opzoekingen parallel, en tijdens het laden verschijnt een skeleton. De laadtijd is niet gemeten; de verwachte winst volgt uit de code. De Neon-regio en het gratis plan (scale-to-zero), en een korte cache tussen requests, zijn bewust niet aangepakt.
