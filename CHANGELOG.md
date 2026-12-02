@@ -1,6 +1,32 @@
 # Changelog
 
-Bijgehouden vanaf 2026-07-31. Beschrijft gebruikers-/beheerder-zichtbare wijzigingen en de belangrijkste onderliggende fixes; geen volledige commit-geschiedenis (zie git log daarvoor).
+Beschrijft gebruikers-/beheerder-zichtbare wijzigingen en de belangrijkste onderliggende fixes; geen volledige commit-geschiedenis (zie `git log` en de gemergde PR's op GitHub). Tot en met 31 juli 2026 stond hier één entry; het overzicht hieronder voor augustus t/m oktober 2026 is achteraf samengesteld uit de git-geschiedenis en is een samenvatting, geen volledige lijst.
+
+## 2026-12-02
+
+### Opruiming: test, `/updates`-fout, databasewaarschuwing en documentatie
+
+- **Test**: de test rond "2de Montessorischool Winterkoninkje" in `lib/sales/aandacht-nodig.test.ts` gebruikte een vaste datum (3 november 2026) en faalde zodra die voorbij was. Hij gebruikt nu een relatieve datum, waardoor `main` niet meer door de klok rood wordt. De app zelf is niet gewijzigd.
+- **Fix `/updates`**: de pagina kon crashen met `TypeError: Cannot read properties of null (reading 'slug')` wanneer een update naar een ontbrekend artikel verwees (of het artikel geen categorie had). Zulke updates zonder artikel worden overgeslagen; een artikel zonder categorie houdt een lege `categorySlug` (`mapUpdates` in `services/payload.ts`, met tests). Geldige updates blijven gelijk.
+- **Databasewaarschuwing**: `pg-connection-string` 2.14.0 logt een "SECURITY WARNING" wanneer `sslmode` `prefer`, `require` of `verify-ca` is, terwijl die modi nu al hetzelfde `ssl`-object opleveren als `verify-full`. `payload.config.ts` leest `DATABASE_URI` via `normaliseerSslmode` (`config/database.ts`), die alleen die drie querywaarden op `verify-full` zet. `uselibpqcompat=true` blijft staan, omdat `require` daar wél anders is. De opgeslagen waarde van `DATABASE_URI` is niet gewijzigd.
+- **Documentatie**: `CLAUDE.md`, `docs/TODO.md` en dit bestand beschrijven nu de huidige code (Next.js 16, Payload 3.86, traineromgeving, Monday-koppeling, schakelaars, Telnyx, crons, conventies en check-commando's).
+
+## 2026-10 (samenvatting)
+
+- **29 oktober**: typecheck, lint en tests weer groen gemaakt (PR #24). Traineraantekeningen worden al bewaard bij het structureren van een verslag, ook als er nog geen conceptrij was (PR #25). Diagnostiek bij een mislukte AI-structurering van een verslag: een `diagnoseId` in de serverlog en in de foutrespons, zonder aantekeningen of prompts te loggen (PR #23). Salesdashboard beta naast het bestaande overzicht, met gecentreerde layout en een "Sync met Monday"-knop (PR #26 en #27).
+
+## 2026-09 (samenvatting)
+
+- **Sales**: doelstellingen en partnerdossier, historische gewonnen-licentiemetrieken, trainings-/upsell-KPI's, doorlooptijd van lead naar klant, en een gesplitste weergave van scholen/licenties en training/upsell. Pipeline-kolom "Planning" vervangen door "Via wie binnen".
+- **Beheernavigatie** opnieuw ingedeeld rond taken van gebruikers, met behoud van de menupermissies. Herstel van "Gebruikers & rechten" voor beheerders en van het Beheer-menu; een beperkte (restricted) Sales-login ziet alleen het MijnLeerlijn-logo en het Sales-menu. Lesplan Generator als menu-item onder Content.
+- **Traineromgeving**: de scholenlijst van een trainer is de union van de trainerrelatie op de scholenlijst en de Uitvoerder-relatie op trainingen (PR #2, #3 en #4); verslag-writeback naar Monday hersteld; backfill-script voor ontbrekende verslag-updates (standaard dry-run).
+
+## 2026-08 (samenvatting)
+
+- **Traineromgeving**: bestanden en trainer-deelgroepen, admin-trainerdashboard en schooldetailpagina, actuele To do's gesynchroniseerd met Monday, beheer van verslagen, logboek en traineraccounts, wachtwoord wijzigen, handleiding-onderdeel, aanvullende trainingen met logboek-writeback naar Monday, upsell-dashboard en startbegeleiding. Telefonie (Telnyx): stiltetimeout 60 s, maximale opnameduur 20 minuten, meerdere fragmenten per verslag.
+- **Kennis**: trainerkennis wordt in stukken (chunks) geëmbed, met hoofdstuknavigatie en bronverwijzing naar het juiste hoofdstuk.
+- **Helpdesk**: een gesprek delen via een URL.
+- **Beheer**: rechten per hoofdmenu en submenu-item.
 
 ## 2026-07-31
 
