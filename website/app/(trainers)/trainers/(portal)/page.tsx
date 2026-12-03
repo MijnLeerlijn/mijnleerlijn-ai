@@ -11,6 +11,7 @@ import { formatKorteDatum } from "@/lib/sales/format-datum";
 import { ACTIVITEIT_ICOON, ACTIVITEIT_LABEL, ACTIVITEIT_KLEUR } from "@/lib/trainers/activiteit-styles";
 import { TODO_ICOON, TODO_CTA_LABEL, todoTijdLabel } from "@/lib/trainers/todo-styles";
 import { TrainerVraagBlok } from "./trainer-vraag-blok";
+import { AfasExportKnop } from "./afas-export-knop";
 
 export const metadata = { title: "Dashboard — Trainerportal" };
 
@@ -136,11 +137,13 @@ export default async function TrainerDashboardPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      {/* 1. Welkom */}
-      <div>
+      {/* 1. Welkom. De AFAS-knop plant datums uit een nacalculatie-export;
+          niets wordt opgeslagen tot de trainer in de popup op Opslaan drukt. */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-h1 font-bold text-donkerblauw">
           {bepaalGroet()}, {voornaam}
         </h1>
+        <AfasExportKnop />
       </div>
 
       {/* 2. Vandaag */}

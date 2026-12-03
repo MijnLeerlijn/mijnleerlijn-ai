@@ -1100,13 +1100,27 @@ export interface TrainingVoorMutatie {
  * structureel mogelijk is (trainerboardItemId === null → niet bewerkbaar).
  */
 export async function haalTrainingVoorMutatie(trainer: AuthTrainer, trainingId: string): Promise<TrainingVoorMutatie | null> {
+  const gevonden = await haalTrainingenVoorMutatie(trainer, [trainingId]);
+  return gevonden.get(trainingId) ?? null;
+}
+
+/**
+ * Zelfde eigendomscontrole als haalTrainingVoorMutatie, voor een hele set
+ * trainingen in één Monday-scan. Een AFAS-opslag koppelt meerdere rijen; per
+ * rij opnieuw het uitvoering-bord scannen zou de portaltime-out halen. De
+ * kolomschrijving zelf blijft per training de bestaande writeback.
+ */
+export async function haalTrainingenVoorMutatie(trainer: AuthTrainer, trainingIds: readonly string[]): Promise<Map<string, TrainingVoorMutatie>> {
+  const gezocht = new Set(trainingIds);
+  const gevonden = new Map<string, TrainingVoorMutatie>();
+  if (gezocht.size === 0) return gevonden;
   // Bewust NIET de per-render-memo: een mutatie moet altijd verse data lezen.
   const context = await verzamelTrainerContextLive(trainer);
   for (const [schoolId, school] of context.scholen) {
-    const training = (context.trainingenPerSchool.get(schoolId) ?? []).find((t) => t.id === trainingId);
-    if (training) {
-      return { training, schoolId, schoolNaam: school.naam };
+    for (const training of context.trainingenPerSchool.get(schoolId) ?? []) {
+      if (!gezocht.has(training.id) || gevonden.has(training.id)) continue;
+      gevonden.set(training.id, { training, schoolId, schoolNaam: school.naam });
     }
   }
-  return null;
+  return gevonden;
 }
