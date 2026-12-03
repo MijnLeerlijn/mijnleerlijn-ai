@@ -2,6 +2,12 @@
 
 Beschrijft gebruikers-/beheerder-zichtbare wijzigingen en de belangrijkste onderliggende fixes; geen volledige commit-geschiedenis (zie `git log` en de gemergde PR's op GitHub). Tot en met 31 juli 2026 stond hier één entry; het overzicht hieronder voor augustus t/m oktober 2026 is achteraf samengesteld uit de git-geschiedenis en is een samenvatting, geen volledige lijst.
 
+## 2026-12-03
+
+### Trainersportaal: AFAS-export uploaden
+
+- **Trainersportaal**: op het dashboard staat rechts van de groet de knop "AFAS-export uploaden". Een trainer leest daar zijn eigen AFAS-nacalculatie in (itemcodes TR20506 fysiek, TR20507 online, TR20508 voorbereiding; reiskosten KS10007 worden alleen geteld). Per regel stelt de portal een school en een training voor; niets wordt weggeschreven tot hij op Opslaan drukt. Opslaan gebruikt hetzelfde datum-pad als de datumkiezer (`werkDatumsBij` → dezelfde schrijfactie als `werkTrainingBij`, inclusief status Gepland en het ongeldig maken van de Monday-leescache). Een training die al een andere datum heeft, wordt pas overschreven na een expliciete bevestiging in de popup.
+
 ## 2026-12-02
 
 ### Trainersportaal: korte Monday-leescache

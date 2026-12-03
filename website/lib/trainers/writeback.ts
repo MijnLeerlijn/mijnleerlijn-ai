@@ -3,10 +3,12 @@ import { optionalEnv, logFlagDiagnose } from "@/config/env";
 import { leesKolomWaarden, wijzigKolomWaarde, wijzigKolomWaardeJson, haalItemMetKolomWaarden } from "@/lib/sales/monday-client";
 import {
   haalTrainingVoorMutatie,
+  haalTrainingenVoorMutatie,
   parseMondayDatum,
   parseCheckboxIngevuld,
   type TrainingStatus,
   type TrainingSamenvatting,
+  type TrainingVoorMutatie,
 } from "./monday-links";
 import type { AuthTrainer } from "./auth";
 import {
@@ -597,12 +599,12 @@ function bepaalAutomatischeStatusBijDatumwijziging(
 }
 
 /**
- * Enige entreepunt voor een trainingsmutatie vanuit de portal. Her-
- * verifieert eigendom ALTIJD zelf server-side (haalTrainingVoorMutatie,
- * monday-links.ts) — trainingId is de enige door de client aangeleverde
- * waarde, en telt uitsluitend als geldig als hij voorkomt in de eigen,
- * vers opgehaalde resolutieladder van déze trainer (nooit een trainerboard-
- * item-ID of school-ID uit het request zelf vertrouwen).
+ * Entreepunt voor één trainingsmutatie vanuit de portal. Herverifieert
+ * eigendom ALTIJD zelf server-side (haalTrainingVoorMutatie) — trainingId is
+ * de enige door de client aangeleverde waarde, en telt uitsluitend als geldig
+ * als hij voorkomt in de eigen, vers opgehaalde resolutieladder van déze
+ * trainer (nooit een trainerboard-item-ID of school-ID uit het request zelf
+ * vertrouwen).
  */
 export async function werkTrainingBij(
   payload: Payload,
@@ -612,7 +614,79 @@ export async function werkTrainingBij(
 ): Promise<TrainingMutatieUitkomst> {
   const gevonden = await haalTrainingVoorMutatie(trainer, trainingId);
   if (!gevonden) return { soort: "niet_gevonden" };
+  return pasTrainingwijzigingToe(payload, trainer, trainingId, gevonden, ruwVerzoek);
+}
 
+export interface DatumKoppeling {
+  trainingId: string;
+  datum: string;
+}
+
+export type DatumsBijUitkomst =
+  | { soort: "niet_gevonden" }
+  | { soort: "niet_bewerkbaar"; boodschap: string }
+  | { soort: "overschrijven_nodig"; trainingen: { trainingId: string; huidigeDatum: string; nieuweDatum: string }[] }
+  | { soort: "resultaat"; perTraining: { trainingId: string; uitkomst: TrainingMutatieUitkomst }[] };
+
+/**
+ * Meerdere datums in één AFAS-opslag. Eén eigendomsscan, daarna per training
+ * dezelfde pasTrainingwijzigingToe als de datumkiezer (inclusief status
+ * Gepland en de cache-invalidatie via de Monday-mutatie). Schrijft niets
+ * zolang een training al een ándere datum heeft en de trainer dat niet
+ * bevestigd heeft.
+ */
+export async function werkDatumsBij(
+  payload: Payload,
+  trainer: AuthTrainer,
+  koppelingen: readonly DatumKoppeling[],
+  opties: { bevestigOverschrijven: boolean }
+): Promise<DatumsBijUitkomst> {
+  const gevonden = await haalTrainingenVoorMutatie(
+    trainer,
+    koppelingen.map((koppeling) => koppeling.trainingId)
+  );
+  if (koppelingen.some((koppeling) => !gevonden.has(koppeling.trainingId))) return { soort: "niet_gevonden" };
+
+  for (const koppeling of koppelingen) {
+    const training = gevonden.get(koppeling.trainingId)!.training;
+    if (training.trainerboardItemId === null) {
+      return {
+        soort: "niet_bewerkbaar",
+        boodschap: "Een van de trainingen heeft geen eigen trainerboard-item en kan niet vanuit de portal worden bijgewerkt.",
+      };
+    }
+    if (training.status === "geannuleerd") {
+      return { soort: "niet_bewerkbaar", boodschap: "Een geannuleerde training krijgt via deze export geen nieuwe datum." };
+    }
+  }
+
+  if (!opties.bevestigOverschrijven) {
+    const trainingen = koppelingen.flatMap((koppeling) => {
+      const huidig = gevonden.get(koppeling.trainingId)!.training.datum;
+      if (!huidig || huidig === koppeling.datum) return [];
+      return [{ trainingId: koppeling.trainingId, huidigeDatum: huidig, nieuweDatum: koppeling.datum }];
+    });
+    if (trainingen.length > 0) return { soort: "overschrijven_nodig", trainingen };
+  }
+
+  const perTraining: { trainingId: string; uitkomst: TrainingMutatieUitkomst }[] = [];
+  for (const koppeling of koppelingen) {
+    const item = gevonden.get(koppeling.trainingId)!;
+    const uitkomst = await pasTrainingwijzigingToe(payload, trainer, koppeling.trainingId, item, {
+      datum: { nieuweWaarde: koppeling.datum, verwachteHuidigeWaarde: item.training.datum },
+    });
+    perTraining.push({ trainingId: koppeling.trainingId, uitkomst });
+  }
+  return { soort: "resultaat", perTraining };
+}
+
+async function pasTrainingwijzigingToe(
+  payload: Payload,
+  trainer: AuthTrainer,
+  trainingId: string,
+  gevonden: TrainingVoorMutatie,
+  ruwVerzoek: TrainingWijzigingsVerzoek
+): Promise<TrainingMutatieUitkomst> {
   const { training, schoolId, schoolNaam }: { training: TrainingSamenvatting; schoolId: string; schoolNaam: string } = gevonden;
   if (training.trainerboardItemId === null) {
     return {

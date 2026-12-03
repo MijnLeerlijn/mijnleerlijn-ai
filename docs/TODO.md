@@ -32,6 +32,7 @@ Wat er nu in de code staat (op basis van de repository, niet van de oorspronkeli
 
 ## Recent opgelost
 
+- [x] **AFAS-export op het trainersdashboard**: een trainer uploadt zijn nacalculatie en koppelt elke regel aan een eigen school en training. Opslaan schrijft de datum via het bestaande datum-pad (`werkDatumsBij` in `lib/trainers/writeback.ts`). Aanvullende trainingen zitten niet in de keuzelijst: die hebben geen Monday-datumschrijving.
 - [x] Tijdsafhankelijke test rond "2de Montessorischool Winterkoninkje" (`lib/sales/aandacht-nodig.test.ts`) gebruikt nu een relatieve datum.
 - [x] `/updates` crashte met `TypeError: Cannot read properties of null (reading 'slug')` wanneer een update naar een ontbrekend artikel verwees; `mapUpdates` in `services/payload.ts` slaat zulke updates over. Een artikel zonder categorie krijgt een lege `categorySlug`.
 - [x] `sslmode`-waarschuwing van `pg-connection-string`: `prefer`, `require` en `verify-ca` in de query van `DATABASE_URI` worden bij het lezen `verify-full` (`config/database.ts`). De parser gaf die modi al hetzelfde `ssl`-object. `uselibpqcompat=true` blijft ongewijzigd. De opgeslagen waarde is niet aangepast.

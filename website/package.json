@@ -42,6 +42,7 @@
     "@payloadcms/richtext-lexical": "^3.86.0",
     "@vercel/blob": "^2.6.1",
     "ai": "^7.0.35",
+    "fflate": "^0.8.3",
     "graphql": "^16.14.2",
     "jose": "^5.10.0",
     "libphonenumber-js": "^1.13.11",

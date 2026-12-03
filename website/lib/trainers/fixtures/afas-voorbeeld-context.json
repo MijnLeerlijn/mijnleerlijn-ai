@@ -1,0 +1,1578 @@
+{
+  "scholen": [
+    {
+      "id": "12670043313",
+      "naam": "Agora Culemborg"
+    },
+    {
+      "id": "12670026317",
+      "naam": "Alphense Montessorischool"
+    },
+    {
+      "id": "12670050050",
+      "naam": "ASVO"
+    },
+    {
+      "id": "12670043315",
+      "naam": "Basisschool Anton van Duinkerken"
+    },
+    {
+      "id": "12670026321",
+      "naam": "Basisschool Sterrenpad 't Ven"
+    },
+    {
+      "id": "12670050054",
+      "naam": "Bisschop Ernstschool"
+    },
+    {
+      "id": "12670026157",
+      "naam": "CBS de Parel"
+    },
+    {
+      "id": "12670065504",
+      "naam": "CBS de Wereld"
+    },
+    {
+      "id": "12670026319",
+      "naam": "CBS Willem Alexander"
+    },
+    {
+      "id": "12753024110",
+      "naam": "De Abeel"
+    },
+    {
+      "id": "12670058734",
+      "naam": "De Bontebrug"
+    },
+    {
+      "id": "12670028455",
+      "naam": "De Kameleon"
+    },
+    {
+      "id": "12670058729",
+      "naam": "De Meer"
+    },
+    {
+      "id": "12670058746",
+      "naam": "De Plantage"
+    },
+    {
+      "id": "12670026320",
+      "naam": "De Regenboog Meidoornlaan (2)"
+    },
+    {
+      "id": "12670058748",
+      "naam": "De Regenboog Tochtwaard (1)"
+    },
+    {
+      "id": "12670058728",
+      "naam": "De schatkist"
+    },
+    {
+      "id": "12670026153",
+      "naam": "De Vleugel"
+    },
+    {
+      "id": "12670050055",
+      "naam": "Het Koloriet"
+    },
+    {
+      "id": "12670026155",
+      "naam": "IKC Borgmanschool Oosterpark"
+    },
+    {
+      "id": "12670050057",
+      "naam": "IKC St. Wilibrordus"
+    },
+    {
+      "id": "12670085923",
+      "naam": "KernKindCentrum de Loper"
+    },
+    {
+      "id": "12670028454",
+      "naam": "Kindcentrum de Plantage"
+    },
+    {
+      "id": "12670085930",
+      "naam": "Montessori Arcade"
+    },
+    {
+      "id": "12670058732",
+      "naam": "Montessori Bilthoven"
+    },
+    {
+      "id": "12670028451",
+      "naam": "Montessori Gorinchem"
+    },
+    {
+      "id": "12670058750",
+      "naam": "Montessori Houten"
+    },
+    {
+      "id": "12670058730",
+      "naam": "Montessori Loenersloot"
+    },
+    {
+      "id": "12670050056",
+      "naam": "Montessori Nieuwerkerk"
+    },
+    {
+      "id": "12670043314",
+      "naam": "Montessori Tiel"
+    },
+    {
+      "id": "12752900069",
+      "naam": "Montessorischool Beverwijk"
+    },
+    {
+      "id": "12993435378",
+      "naam": "Montessorischool de Basis en de Kraal"
+    },
+    {
+      "id": "12670028453",
+      "naam": "Montessorischool De Schatkaart"
+    },
+    {
+      "id": "12670085926",
+      "naam": "Montessorischool Maassluis"
+    },
+    {
+      "id": "12670026160",
+      "naam": "Montessorischool Merlijn"
+    },
+    {
+      "id": "12670026318",
+      "naam": "OBS de Gouwe"
+    },
+    {
+      "id": "12670058749",
+      "naam": "Oog in Al"
+    },
+    {
+      "id": "12670028266",
+      "naam": "PCB de Grondtoon"
+    },
+    {
+      "id": "12670028452",
+      "naam": "SBO De Klimboom"
+    },
+    {
+      "id": "12670085928",
+      "naam": "Vrije school Oosterwold"
+    },
+    {
+      "id": "12670058747",
+      "naam": "VSO Bleyenberg"
+    }
+  ],
+  "trainingen": [
+    {
+      "id": "12712951937",
+      "schoolId": "12670026320",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712929553",
+      "schoolId": "12670026319",
+      "naam": "training",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712929554",
+      "schoolId": "12670026319",
+      "naam": "training",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712929723",
+      "schoolId": "12670026319",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712951935",
+      "schoolId": "12670026320",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008323",
+      "schoolId": "12670058729",
+      "naam": "Online sessie | 1 uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712929555",
+      "schoolId": "12670026319",
+      "naam": "training",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712993168",
+      "schoolId": "12670058748",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002345",
+      "schoolId": "12670026160",
+      "naam": "Online moment | 1 uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712929727",
+      "schoolId": "12670026319",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712951941",
+      "schoolId": "12670026320",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712929557",
+      "schoolId": "12670026319",
+      "naam": "training",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002342",
+      "schoolId": "12670026160",
+      "naam": "Online moment | 1 uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712951936",
+      "schoolId": "12670026320",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712929726",
+      "schoolId": "12670026319",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712951939",
+      "schoolId": "12670026320",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712929558",
+      "schoolId": "12670026319",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002335",
+      "schoolId": "12670026160",
+      "naam": "Online moment | 1 uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712951938",
+      "schoolId": "12670026320",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712974909",
+      "schoolId": "12670026319",
+      "naam": "online beheerderstraining",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712951942",
+      "schoolId": "12670026320",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712995654",
+      "schoolId": "12670050057",
+      "naam": "training",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002343",
+      "schoolId": "12670026160",
+      "naam": "Online moment | 1 uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712974907",
+      "schoolId": "12670026319",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712929550",
+      "schoolId": "12670026320",
+      "naam": "online beheerderstraining",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008322",
+      "schoolId": "12670058729",
+      "naam": "Online sessie | 1 uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712993167",
+      "schoolId": "12670058748",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712993165",
+      "schoolId": "12670058748",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002348",
+      "schoolId": "12670085928",
+      "naam": "Bijeenkomst | Dagdeel",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712929556",
+      "schoolId": "12670026319",
+      "naam": "training",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712995653",
+      "schoolId": "12670050057",
+      "naam": "training",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008320",
+      "schoolId": "12670058729",
+      "naam": "Online sessie | 1 uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008314",
+      "schoolId": "12670050055",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712993166",
+      "schoolId": "12670058748",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003111",
+      "schoolId": "12670026320",
+      "naam": "training “MijnLeerlijn leerdoelen cyclus uitleg”",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002330",
+      "schoolId": "12670026157",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008313",
+      "schoolId": "12670050055",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712929724",
+      "schoolId": "12670026319",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003109",
+      "schoolId": "12670026320",
+      "naam": "Inrichten omgeving",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712951934",
+      "schoolId": "12670026320",
+      "naam": "training* “Nader te bepalen”",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712995655",
+      "schoolId": "12670050057",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712995657",
+      "schoolId": "12670050057",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002341",
+      "schoolId": "12670026160",
+      "naam": "Online moment | 1 uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008325",
+      "schoolId": "12670050057",
+      "naam": "training",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002339",
+      "schoolId": "12670026160",
+      "naam": "Online moment | 1 uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002346",
+      "schoolId": "12670026160",
+      "naam": "Online beheerderstraining",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002340",
+      "schoolId": "12670026160",
+      "naam": "Online moment | 1 uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002331",
+      "schoolId": "12670026157",
+      "naam": "Online beheerderstraining",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003093",
+      "schoolId": "12670028451",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002333",
+      "schoolId": "12670026160",
+      "naam": "Bijeenkomst dagdeel",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712995658",
+      "schoolId": "12670050057",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002347",
+      "schoolId": "12670026155",
+      "naam": "online-spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712974908",
+      "schoolId": "12670026319",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003108",
+      "schoolId": "12670026320",
+      "naam": "kick-off",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003104",
+      "schoolId": "12670058747",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712993294",
+      "schoolId": "12670058732",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008324",
+      "schoolId": "12670058729",
+      "naam": "Online sessie | 1 uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712993291",
+      "schoolId": "12670058732",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712993290",
+      "schoolId": "12670058732",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003105",
+      "schoolId": "12670058747",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003100",
+      "schoolId": "12670058747",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002327",
+      "schoolId": "12670026157",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002328",
+      "schoolId": "12670026157",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008319",
+      "schoolId": "12670058729",
+      "naam": "Online sessie | 1 uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008318",
+      "schoolId": "12670050055",
+      "naam": "Online beheerderstraining",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008317",
+      "schoolId": "12670050055",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712993163",
+      "schoolId": "12670065504",
+      "naam": "Bijeenkomst | dagdeel",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003101",
+      "schoolId": "12670058747",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003094",
+      "schoolId": "12670028451",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003107",
+      "schoolId": "12670058747",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008302",
+      "schoolId": "12670085928",
+      "naam": "Bijeenkomst | Dagdeel",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008311",
+      "schoolId": "12670050055",
+      "naam": "training* “Nader te bepalen”",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008310",
+      "schoolId": "12670028454",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008308",
+      "schoolId": "12670028454",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002919",
+      "schoolId": "12670028451",
+      "naam": "Training",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008305",
+      "schoolId": "12670085928",
+      "naam": "Online moment | 1 uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003103",
+      "schoolId": "12670058747",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008316",
+      "schoolId": "12670050055",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003097",
+      "schoolId": "12670058747",
+      "naam": "Training",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002921",
+      "schoolId": "12670028451",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002917",
+      "schoolId": "12670058732",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008306",
+      "schoolId": "12670085928",
+      "naam": "Online moment | 1 uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008307",
+      "schoolId": "12670028454",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712995656",
+      "schoolId": "12670050057",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002326",
+      "schoolId": "12670026157",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003102",
+      "schoolId": "12670058747",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003106",
+      "schoolId": "12670058747",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003092",
+      "schoolId": "12670028451",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003095",
+      "schoolId": "12670028451",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003096",
+      "schoolId": "12670058747",
+      "naam": "Training",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008315",
+      "schoolId": "12670050055",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008309",
+      "schoolId": "12670028454",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008312",
+      "schoolId": "12670050055",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12725599524",
+      "schoolId": "12670058728",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12725646062",
+      "schoolId": "12670058728",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12725693120",
+      "schoolId": "12670058728",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12725601107",
+      "schoolId": "12670058728",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944432318",
+      "schoolId": "12670050056",
+      "naam": "Training dagdeel",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944402317",
+      "schoolId": "12670050056",
+      "naam": "Training dagdeel",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944409674",
+      "schoolId": "12670050056",
+      "naam": "Training dagdeel",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944411455",
+      "schoolId": "12670050056",
+      "naam": "Voorbereiding",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944433260",
+      "schoolId": "12670050056",
+      "naam": "Voorbereiding",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944432923",
+      "schoolId": "12670050056",
+      "naam": "Voorbereiding",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944408785",
+      "schoolId": "12670050056",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944433314",
+      "schoolId": "12670050056",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944409995",
+      "schoolId": "12670050056",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944433319",
+      "schoolId": "12670050056",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944411632",
+      "schoolId": "12670050056",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944433327",
+      "schoolId": "12670050056",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944411338",
+      "schoolId": "12670050056",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944930115",
+      "schoolId": "12670058746",
+      "naam": "Training dagdeel",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944916447",
+      "schoolId": "12670058746",
+      "naam": "Voorbereiding",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944940379",
+      "schoolId": "12670058746",
+      "naam": "Voorbereiding",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944916801",
+      "schoolId": "12670058746",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944917147",
+      "schoolId": "12670058746",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944916478",
+      "schoolId": "12670058746",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944930509",
+      "schoolId": "12670058746",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944916497",
+      "schoolId": "12670058746",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944930530",
+      "schoolId": "12670058746",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944917081",
+      "schoolId": "12670058746",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993468813",
+      "schoolId": "12993435378",
+      "naam": "Training dagdeel",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993450648",
+      "schoolId": "12993435378",
+      "naam": "Training dagdeel",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993459100",
+      "schoolId": "12993435378",
+      "naam": "Training dagdeel",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993445193",
+      "schoolId": "12993435378",
+      "naam": "Training dagdeel",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993436635",
+      "schoolId": "12993435378",
+      "naam": "Voorbereiding",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993445777",
+      "schoolId": "12993435378",
+      "naam": "Voorbereiding",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993445779",
+      "schoolId": "12993435378",
+      "naam": "Voorbereiding",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993435977",
+      "schoolId": "12993435378",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993448682",
+      "schoolId": "12993435378",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993451761",
+      "schoolId": "12993435378",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993445768",
+      "schoolId": "12993435378",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993459837",
+      "schoolId": "12993435378",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993445536",
+      "schoolId": "12993435378",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993445775",
+      "schoolId": "12993435378",
+      "naam": "Online uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944928023",
+      "schoolId": "12670058746",
+      "naam": "Training dagdeel",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712995659",
+      "schoolId": "12670050057",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008304",
+      "schoolId": "12670085928",
+      "naam": "Online moment | 1 uur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712951940",
+      "schoolId": "12670026320",
+      "naam": "Online spreekuur",
+      "status": "open",
+      "datum": null,
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712929552",
+      "schoolId": "12670026319",
+      "naam": "Inrichten omgeving",
+      "status": "gepland",
+      "datum": "2027-01-02",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12725609671",
+      "schoolId": "12670058728",
+      "naam": "Online spreekuur",
+      "status": "gepland",
+      "datum": "2027-01-13",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12725615388",
+      "schoolId": "12670058728",
+      "naam": "Online spreekuur",
+      "status": "gepland",
+      "datum": "2027-01-13",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12725615018",
+      "schoolId": "12670058728",
+      "naam": "Online spreekuur",
+      "status": "gepland",
+      "datum": "2027-01-13",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12725693506",
+      "schoolId": "12670058728",
+      "naam": "Online spreekuur",
+      "status": "gepland",
+      "datum": "2027-01-13",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12725694249",
+      "schoolId": "12670058728",
+      "naam": "Training",
+      "status": "gepland",
+      "datum": "2027-01-13",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003099",
+      "schoolId": "12670058747",
+      "naam": "Training",
+      "status": "gepland",
+      "datum": "2027-01-22",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944927906",
+      "schoolId": "12670058746",
+      "naam": "Training dagdeel",
+      "status": "gepland",
+      "datum": "2027-02-01",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944916938",
+      "schoolId": "12670058746",
+      "naam": "Voorbereiding",
+      "status": "gepland",
+      "datum": "2027-02-01",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712927720",
+      "schoolId": "12670026320",
+      "naam": "training “LVS Analyse vs Aanbod”",
+      "status": "gepland",
+      "datum": "2027-02-03",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002920",
+      "schoolId": "12670028451",
+      "naam": "Training",
+      "status": "gepland",
+      "datum": "2026-12-04",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002332",
+      "schoolId": "12670026160",
+      "naam": "Bijeenkomst dagdeel",
+      "status": "gedaan",
+      "datum": "2026-08-19",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002324",
+      "schoolId": "12670026157",
+      "naam": "training",
+      "status": "gedaan",
+      "datum": "2026-08-27",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008301",
+      "schoolId": "12670085928",
+      "naam": "Bijeenkomst | Dagdeel",
+      "status": "gedaan",
+      "datum": "2026-09-01",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712993164",
+      "schoolId": "12670058748",
+      "naam": "Bijeenkomst | dagdeel",
+      "status": "gedaan",
+      "datum": "2026-08-11",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712993161",
+      "schoolId": "12670058734",
+      "naam": "Bijeenkomst | dagdeel",
+      "status": "gedaan",
+      "datum": "2026-08-25",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008321",
+      "schoolId": "12670058729",
+      "naam": "Online sessie | 1 uur",
+      "status": "gedaan",
+      "datum": "2026-08-31",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12725659800",
+      "schoolId": "12670058728",
+      "naam": "Training",
+      "status": "gedaan",
+      "datum": "2026-08-12",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993445598",
+      "schoolId": "12993435378",
+      "naam": "Kick-off",
+      "status": "gedaan",
+      "datum": "2026-09-08",
+      "bewerkbaar": true
+    },
+    {
+      "id": "13005873114",
+      "schoolId": "12670058732",
+      "naam": "Training dagdeel",
+      "status": "gedaan",
+      "datum": "2026-09-15",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002329",
+      "schoolId": "12670026157",
+      "naam": "Online spreekuur",
+      "status": "gedaan",
+      "datum": "2026-10-09",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003098",
+      "schoolId": "12670058747",
+      "naam": "Training",
+      "status": "gedaan",
+      "datum": "2026-09-29",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002325",
+      "schoolId": "12670026157",
+      "naam": "training",
+      "status": "gedaan",
+      "datum": "2026-10-01",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713002334",
+      "schoolId": "12670026160",
+      "naam": "Bijeenkomst dagdeel",
+      "status": "gedaan",
+      "datum": "2026-10-02",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944433300",
+      "schoolId": "12670050056",
+      "naam": "Online uur",
+      "status": "gedaan",
+      "datum": "2026-10-08",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712929551",
+      "schoolId": "12670026319",
+      "naam": "kick-off",
+      "status": "gedaan",
+      "datum": "2026-10-13",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993445626",
+      "schoolId": "12993435378",
+      "naam": "Online uur",
+      "status": "gedaan",
+      "datum": "2026-10-27",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712993162",
+      "schoolId": "12670058734",
+      "naam": "Bijeenkomst | dagdeel",
+      "status": "gedaan",
+      "datum": "2026-10-26",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712993289",
+      "schoolId": "12670058732",
+      "naam": "Training dagdeel",
+      "status": "gedaan",
+      "datum": "2026-11-03",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993459301",
+      "schoolId": "12993435378",
+      "naam": "Voorbereiding",
+      "status": "gedaan",
+      "datum": "2026-10-14",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713003110",
+      "schoolId": "12670026320",
+      "naam": "training “Klaar om te starten",
+      "status": "gedaan",
+      "datum": "2026-09-29",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12993435878",
+      "schoolId": "12993435378",
+      "naam": "Training dagdeel",
+      "status": "gedaan",
+      "datum": "2026-10-14",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712927719",
+      "schoolId": "12670026320",
+      "naam": "training “MijnLeerlijn leerdoelen cyclus analyse”",
+      "status": "gedaan",
+      "datum": "2026-11-23",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12725607095",
+      "schoolId": "12670058728",
+      "naam": "Training",
+      "status": "gedaan",
+      "datum": "2026-11-18",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12712929725",
+      "schoolId": "12670026319",
+      "naam": "Online spreekuur",
+      "status": "gedaan",
+      "datum": "2026-11-16",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944402543",
+      "schoolId": "12670050056",
+      "naam": "Voorbereiding",
+      "status": "gedaan",
+      "datum": "2026-11-11",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12944409700",
+      "schoolId": "12670050056",
+      "naam": "Training dagdeel",
+      "status": "gedaan",
+      "datum": "2026-11-11",
+      "bewerkbaar": true
+    },
+    {
+      "id": "12713008303",
+      "schoolId": "12670085928",
+      "naam": "Online moment | 1 uur",
+      "status": "gedaan",
+      "datum": "2026-11-03",
+      "bewerkbaar": true
+    }
+  ]
+}
